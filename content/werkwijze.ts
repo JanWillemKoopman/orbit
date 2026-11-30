@@ -16,18 +16,18 @@ export const meta = {
   title: 'Werkwijze',
   zoektitel: 'Zo werkt Orbit: van AI-meting tot maandverslag in 10 stappen',
   description:
-    'Eén werkproces voor al je klanten. Merkdossier in tien minuten, nulmeting in ChatGPT, contentplan, pagina’s en elke maand een verslag met je bureaunaam.',
+    'Onderzoek van je klant in tien minuten, een meting in ChatGPT, een contentplan, pagina’s en elke maand een verslag met de naam van je bureau.',
 }
 
 export const hero = {
   eyebrow: 'Werkwijze',
-  title: 'Zo werk je met Orbit, van eerste onderzoek tot maandverslag.',
+  title: 'Een nieuwe klant in Orbit, stap voor stap',
 }
 
 // Introductie tussen de hero en het overzicht: het vetgedrukte deel in het wit, de rest in grijs.
 export const intro = {
-  strong: 'Hoe begin je met een klant in Orbit?',
-  rest: 'Hieronder zie je hoe Orbit het bedrijf onderzoekt, de zichtbaarheid in AI meet en teksten schrijft. Je leest ook waar jouw team en je klant bij betrokken zijn.',
+  strong: 'Orbit doet het onderzoek, de metingen en het schrijfwerk.',
+  rest: 'Jij kiest de onderwerpen en keurt de teksten goed. Je klant vult aan wat alleen het bedrijf zelf weet.',
 }
 
 // Kop boven het overzicht van de tien stappen, direct onder de introductie.
@@ -40,7 +40,7 @@ export const stappen: Stap[] = [
     titel: 'Voeg je klant toe',
     aanloop: 'Vul de bedrijfsnaam en website in. Orbit onderzoekt wat je klant aanbiedt en wie de concurrenten zijn.',
     tekst:
-      'Orbit leest de website en verzamelt informatie over de producten, diensten en het werkgebied. Ook onderzoekt het de concurrenten en wat AI al over het bedrijf weet. Na ongeveer tien minuten kun je het overzicht bekijken en waar nodig aanvullen of corrigeren. Je hoeft het vooronderzoek dus niet vanaf nul te doen en hebt een basis voor het gesprek met je klant.',
+      'Orbit leest de website, zoekt uit in welk gebied het bedrijf werkt en kijkt wat AI al over je klant weet. Na ongeveer tien minuten staat er een overzicht dat je kunt aanvullen of corrigeren. Daarmee ga je voorbereid het eerste gesprek met je klant in.',
   },
   {
     nr: 2,
@@ -48,7 +48,7 @@ export const stappen: Stap[] = [
     titel: 'Bespreek wat je klant wil bereiken',
     aanloop: 'Je klant vertelt waar de groei moet komen en wat het bedrijf bijzonder maakt.',
     tekst:
-      'Welke diensten verdienen meer aandacht? Wat vragen klanten voordat ze kopen? En hoe wil het bedrijf zich presenteren? Die informatie leg je vast in Orbit, eventueel aangevuld met brochures of prijslijsten. Ook geef je aan welke schrijfstijl bij je klant past. Samen kies je de onderwerpen waarvoor het bedrijf gevonden wil worden, zoals ‘bakfiets leasen’ of ‘onderhoud aan een elektrische fiets’.',
+      'In het gesprek hoor je welke diensten meer aandacht verdienen, wat klanten vragen voordat ze kopen en hoe het bedrijf over zichzelf praat. Dat leg je vast in Orbit, met brochures of prijslijsten als die er zijn en een schrijfstijl die bij je klant past. Daarna kies je samen de onderwerpen waarop het bedrijf gevonden wil worden, zoals ‘bakfiets leasen’ of ‘onderhoud aan een elektrische fiets’.',
   },
   {
     nr: 3,
@@ -56,15 +56,15 @@ export const stappen: Stap[] = [
     titel: 'Meet hoe vaak AI je klant noemt',
     aanloop: 'Orbit stelt per onderwerp standaard dertig vragen die een potentiële klant zou kunnen stellen.',
     tekst:
-      'Bijvoorbeeld: ‘Welke fietsenmaker in Utrecht repareert e-bikes?’ Orbit controleert of ChatGPT je klant noemt en welke concurrenten in het antwoord staan. Je kunt ook Gemini en de AI-overzichten van Google laten meten. Belangrijke vragen worden in ChatGPT herhaald, omdat antwoorden kunnen wisselen. Bij de score staat een onzekerheidsmarge. Deze eerste meting is het vertrekpunt waarmee je latere resultaten vergelijkt.',
+      'Bijvoorbeeld: ‘Welke fietsenmaker in Utrecht repareert e-bikes?’ Orbit kijkt of ChatGPT je klant in het antwoord noemt en welke concurrenten erin staan. Omdat antwoorden wisselen, stelt Orbit de belangrijkste vragen meerdere keren en zet het een onzekerheidsmarge bij de score. Je kunt ook Gemini en de AI-overzichten van Google laten meten. Met deze eerste meting vergelijk je alle latere.',
   },
   {
     nr: 4,
     id: 'contentplan',
     titel: 'Kies welke pagina’s je gaat maken',
-    aanloop: 'De meting laat zien welke onderwerpen kansen bieden. Orbit stelt daar passende pagina’s bij voor.',
+    aanloop: 'Orbit stelt pagina’s voor bij onderwerpen waarop je klant in de meting nog weinig genoemd wordt.',
     tekst:
-      'Bij ieder voorstel zie je welke vragen de pagina moet beantwoorden en waarom het onderwerp relevant is. Dat kan een artikel zijn, maar ook een dienstpagina of een verbetering van bestaande content. Jij bepaalt wat voorrang krijgt en hoeveel pagina’s je per maand wilt maken. Orbit zet die in een planning. Voor meerdere klanten kun je het werk voor de nieuwe maand tegelijk starten.',
+      'Bij elk voorstel zie je welke vragen de pagina moet beantwoorden en waarom het onderwerp ertoe doet. Het kan een artikel zijn, een dienstpagina of een verbetering van een bestaande pagina. Jij bepaalt de volgorde en hoeveel pagina’s er per maand bij komen, en Orbit zet ze in de planning. Heb je meerdere klanten, dan start je de nieuwe maand voor hen tegelijk.',
   },
   {
     nr: 5,
@@ -72,7 +72,7 @@ export const stappen: Stap[] = [
     titel: 'Orbit bereidt elke pagina voor',
     aanloop: 'Voor het schrijven onderzoekt Orbit wat de pagina moet vertellen en welke informatie nog ontbreekt.',
     tekst:
-      'Orbit gebruikt de verzamelde bedrijfsinformatie en onderzoekt het onderwerp verder. Waar beschikbaar bekijkt het ook de pagina’s waarnaar AI in de meting verwees. Vervolgens bepaalt Orbit de opbouw en inhoud van de tekst. Ontbreken bijvoorbeeld prijzen, levertijden of een praktijkvoorbeeld? Dan zet het gerichte vragen klaar voor je klant. Zo kan de pagina straks vertellen hoe dit bedrijf werkt, met informatie die je niet uit algemeen onderzoek haalt.',
+      'Orbit gebruikt wat het al over het bedrijf weet, zoekt het onderwerp verder uit en bekijkt waar mogelijk de pagina’s waarnaar AI in de meting verwees. Daaruit volgt de opbouw van de tekst. Ontbreekt er iets wat alleen je klant weet, zoals prijzen, levertijden of een voorbeeld uit de praktijk, dan zet Orbit daar gerichte vragen voor klaar.',
   },
   {
     nr: 6,
@@ -80,7 +80,7 @@ export const stappen: Stap[] = [
     titel: 'Vraag je klant om de ontbrekende informatie',
     aanloop: 'Stuur de vragen naar je klant via een link. Antwoorden kan zonder account, ook op de telefoon.',
     tekst:
-      'De ondernemer, verkoper of planner vult aan wat alleen het bedrijf zelf weet. Denk aan de kosten van een onderhoudsbeurt of hoe een installatie verloopt. De antwoorden worden bewaard, zodat Orbit ze ook voor volgende pagina’s kan gebruiken. Een vraag die niet relevant is, kun je overslaan. Zodra alle vragen voor een pagina zijn beantwoord of overgeslagen, kan Orbit verder met schrijven.',
+      'De ondernemer, monteur of planner vult in wat alleen het bedrijf weet, zoals wat een onderhoudsbeurt kost of hoe lang een reparatie duurt. Orbit bewaart de antwoorden en gebruikt ze ook voor volgende pagina’s. Een vraag die niet van toepassing is, sla je over. Zijn alle vragen voor een pagina beantwoord of overgeslagen, dan kan Orbit verder met schrijven.',
   },
   {
     nr: 7,
@@ -88,7 +88,7 @@ export const stappen: Stap[] = [
     titel: 'Orbit schrijft de tekst',
     aanloop: 'Orbit schrijft met de informatie van je klant en de schrijfstijl die jullie hebben gekozen.',
     tekst:
-      'De tekst beantwoordt de vragen waarvoor de pagina is gepland, met het aanbod, de uitleg en de voorbeelden van je klant. Daarna kijkt Orbit de tekst na en controleert het onder meer de onderbouwing van bedragen, termijnen en garanties. Naast de tekst krijg je een titel, een omschrijving voor zoekmachines en veelgestelde vragen. Orbit kan ook links opnemen naar andere pagina’s op de website. Vervolgens staat de tekst klaar voor jouw beoordeling.',
+      'De tekst beantwoordt de vragen waarvoor de pagina gepland is, met het aanbod, de uitleg en de voorbeelden van je klant. Daarna leest Orbit de tekst na en controleert onder meer of bedragen, termijnen en garanties onderbouwd zijn. Je krijgt er een titel, een omschrijving voor zoekmachines en veelgestelde vragen bij, en waar het past links naar andere pagina’s op de website.',
   },
   {
     nr: 8,
@@ -96,7 +96,7 @@ export const stappen: Stap[] = [
     titel: 'Kijk de tekst na en publiceer',
     aanloop: 'Je leest de tekst, past aan wat nodig is en bepaalt wanneer hij op de website komt.',
     tekst:
-      'Heeft Orbit een bewering niet kunnen onderbouwen, bijvoorbeeld over een prijs of garantie? Dan staat erbij wat je moet controleren. Je kunt de tekst aanpassen, een wijziging laten schrijven of je klant om bevestiging vragen. Na goedkeuring plaats jij of je klant de tekst op de website. Je geeft het webadres door aan Orbit. Het platform controleert de publicatie en plant de vervolgmetingen in.',
+      'Kon Orbit een bewering over bijvoorbeeld een prijs of garantie niet onderbouwen, dan staat erbij wat je moet controleren. Je past de tekst zelf aan, laat Orbit een wijziging schrijven of vraagt je klant om bevestiging. Na goedkeuring zet jij of je klant de tekst op de website en geef je het webadres door. Orbit controleert of de pagina live staat en plant de vervolgmetingen in.',
   },
   {
     nr: 9,
@@ -104,7 +104,7 @@ export const stappen: Stap[] = [
     titel: 'Bekijk wat er na publicatie verandert',
     aanloop: 'Na twee en vier weken herhaalt Orbit de vragen waarvoor de pagina is geschreven.',
     tekst:
-      'Je ziet of je klant bij deze vragen vaker wordt genoemd dan vóór de publicatie. Orbit geeft ook aan wanneer er te weinig gegevens zijn om een duidelijke verandering vast te stellen. Een stijging is een aanwijzing; ook andere ontwikkelingen kunnen meespelen. Koppel je Google Search Console, dan zie je daarnaast hoe vaak de gepubliceerde pagina’s in Google verschijnen en hoeveel mensen doorklikken.',
+      'Je ziet of je klant bij deze vragen vaker genoemd wordt dan vóór de publicatie. Zijn er te weinig gegevens voor een duidelijke conclusie, dan zegt Orbit dat ook. Een stijging is een aanwijzing, geen bewijs: ook andere ontwikkelingen kunnen meespelen. Met Google Search Console gekoppeld zie je daarnaast hoe vaak de pagina’s in Google verschijnen en hoeveel mensen doorklikken.',
   },
   {
     nr: 10,
@@ -112,12 +112,12 @@ export const stappen: Stap[] = [
     titel: 'Bespreek de maand met je klant',
     aanloop: 'Orbit zet de metingen, gepubliceerde pagina’s en planning bij elkaar in een verslag met jouw bureaunaam.',
     tekst:
-      'Je hoeft de voortgang niet zelf uit verschillende overzichten te verzamelen. Het verslag laat zien hoe de AI-zichtbaarheid zich ontwikkelt, welke pagina’s zijn gepubliceerd en wat er voor de volgende maand gepland staat. Sla het op als pdf om met je klant te delen. Zo heb je de informatie bij de hand om resultaten te bespreken en prioriteiten bij te stellen. Met nieuwe metingen en pagina’s werk je de volgende maand verder.',
+      'Het verslag laat zien hoe de AI-zichtbaarheid verandert, welke pagina’s zijn gepubliceerd en wat er volgende maand gepland staat. Je slaat het op als pdf en bespreekt het met je klant. Uit dat gesprek volgen de prioriteiten voor de volgende maand, die weer begint met nieuwe metingen en pagina’s.',
   },
 ]
 
 // De afsluiter van deze pagina: een eigen kop en zin, met daaronder de knop Gratis uitproberen.
 export const afsluiter = {
-  title: 'Ontdek hoe Orbit werkt voor jouw klant',
-  description: 'Probeer het zelf: laat Orbit één bedrijf onderzoeken, de zichtbaarheid voor één onderwerp meten in ChatGPT en een eerste tekst schrijven. Gratis.',
+  title: 'Probeer het met een eigen klant',
+  description: 'Orbit onderzoekt één bedrijf, meet één onderwerp in ChatGPT en schrijft een eerste tekst. Gratis.',
 }
