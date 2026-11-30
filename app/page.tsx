@@ -111,7 +111,7 @@ export default function HomePage() {
           </div>
           <DuoSlider bijschriften={[kwaliteitSecties.weten.beeld, kwaliteitSecties.probleem.beeld]}>
             <figure className="lp-beeld lp-beeld-scherm">
-              <div className="lp-beeld-stage" role="img" aria-label="De kennis van Lindeman Warmte als tabel: per regel waar de informatie vandaan komt, of die bevestigd is en of Orbit hem mag gebruiken bij het schrijven. Een vermoeden en een verboden woord mogen nooit.">
+              <div className="lp-beeld-stage" role="img" aria-label="De kennis van een klant als tabel: per regel waar de informatie vandaan komt, of die bevestigd is en of Orbit hem mag gebruiken bij het schrijven. Een vermoeden en een verboden woord mogen nooit.">
                 <div className="lp-beeld-inner" aria-hidden="true"><BreinTabel /></div>
               </div>
               <figcaption className="lp-caption">

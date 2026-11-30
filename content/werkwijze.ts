@@ -8,8 +8,8 @@
 // zonder account, de controles in code, kopiëren en live melden, de hermeting na 14 en 28 dagen en het
 // maandverslag, de dertien kernvragen van Klant onboarding, de maandmeting (een schakelaar, standaard uit),
 // waarom concurrenten wel genoemd worden, de voorgestelde links vanaf bestaande pagina's en de kijker. Er staan
-// geen verzonnen cijfers of tijdwinst in. Het voorbeeld, Lindeman Warmte, is het fictieve doorlopende voorbeeld
-// uit de procesdocumentatie en staat ook in de beelden op de homepage; 'Stel dat' in stap 1 maakt dat duidelijk.
+// geen verzonnen cijfers of tijdwinst in. Op besluit van de eigenaar staan er geen voorbeeldbedrijven in de tekst;
+// voorbeelden blijven algemeen (een installateur, een voorbeeldvraag, een paginatitel).
 
 // `wie` staat als label naast het nummer van de stap: wie het werk in deze stap doet.
 export type Wie = 'Orbit' | 'Jij' | 'Je klant' | 'Jij en je klant'
@@ -54,7 +54,7 @@ export const stappen: Stap[] = [
     titel: 'Voeg je klant toe',
     aanloop: 'Vul de bedrijfsnaam en website in. Orbit onderzoekt wat je klant aanbiedt en wie de concurrenten zijn.',
     tekst:
-      'Stel dat je Lindeman Warmte toevoegt, een installateur in de regio Utrecht. Orbit leest de website, zoekt uit in welk gebied het bedrijf werkt en kijkt wat AI al over het bedrijf weet. Na ongeveer tien minuten staat er een overzicht dat je kunt aanvullen of corrigeren. Daarmee ga je voorbereid het eerste gesprek met je klant in.',
+      'Orbit leest de website, zoekt uit in welk gebied het bedrijf werkt en kijkt wat AI al over je klant weet. Na ongeveer tien minuten staat er een overzicht dat je kunt aanvullen of corrigeren. Daarmee ga je voorbereid het eerste gesprek met je klant in.',
   },
   {
     nr: 2,
@@ -63,7 +63,7 @@ export const stappen: Stap[] = [
     titel: 'Bespreek wat je klant wil bereiken',
     aanloop: 'Je klant vertelt waar de groei moet komen en wat het bedrijf bijzonder maakt.',
     tekst:
-      'Orbit geeft je voor dat gesprek dertien kernvragen, onder meer over waar het bedrijf op wil groeien, wat klanten vragen voordat ze kopen en waar Orbit nooit over mag schrijven. Ook leg je vast hoe de teksten moeten klinken en voeg je brochures of prijslijsten toe als die er zijn. Daarna kies je samen de onderwerpen. Wil Lindeman groeien op hybride warmtepompen, dan wordt dat het eerste onderwerp.',
+      'Orbit geeft je voor dat gesprek dertien kernvragen, onder meer over waar het bedrijf op wil groeien, wat klanten vragen voordat ze kopen en waar Orbit nooit over mag schrijven. Ook leg je vast hoe de teksten moeten klinken en voeg je brochures of prijslijsten toe als die er zijn. Daarna kies je samen de onderwerpen. Wil een installateur groeien op hybride warmtepompen, dan wordt dat het eerste onderwerp.',
   },
   {
     nr: 3,
@@ -81,7 +81,7 @@ export const stappen: Stap[] = [
     titel: 'Kies welke pagina’s je gaat maken',
     aanloop: 'Bij de vragen waarop AI je klant niet noemt, stelt Orbit pagina’s voor.',
     tekst:
-      'Voor Lindeman kan dat een pagina zijn als ‘Hybride warmtepomp laten installeren in Utrecht’. Bij elk voorstel zie je welke vragen de pagina moet beantwoorden en waarom het onderwerp ertoe doet. Het kan een artikel zijn, een dienstpagina of een verbetering van een bestaande pagina. Jij bepaalt de volgorde en hoeveel pagina’s er per maand bij komen, en Orbit zet ze in de planning. Heb je meerdere klanten, dan start je de nieuwe maand voor hen tegelijk.',
+      'Bijvoorbeeld ‘Hybride warmtepomp laten installeren in Utrecht’. Bij elk voorstel zie je welke vragen de pagina moet beantwoorden en waarom het onderwerp ertoe doet. Het kan een artikel zijn, een dienstpagina of een verbetering van een bestaande pagina. Jij bepaalt de volgorde en hoeveel pagina’s er per maand bij komen, en Orbit zet ze in de planning. Heb je meerdere klanten, dan start je de nieuwe maand voor hen tegelijk.',
   },
   {
     nr: 5,
@@ -99,7 +99,7 @@ export const stappen: Stap[] = [
     titel: 'Vraag je klant om de ontbrekende informatie',
     aanloop: 'Stuur de vragen naar je klant via een link. Antwoorden kan zonder account, ook op de telefoon.',
     tekst:
-      'De eigenaar, een monteur of de planner beantwoordt wat alleen het bedrijf weet. Orbit bewaart de antwoorden en gebruikt ze ook voor volgende pagina’s, dus de prijs van een installatie hoeft Lindeman maar één keer door te geven. Een vraag die niet van toepassing is, sla je over. Zijn alle vragen voor een pagina beantwoord of overgeslagen, dan kan Orbit verder met schrijven.',
+      'De eigenaar, een monteur of de planner beantwoordt wat alleen het bedrijf weet. Orbit bewaart de antwoorden en gebruikt ze ook voor volgende pagina’s, dus je klant hoeft een prijs maar één keer door te geven. Een vraag die niet van toepassing is, sla je over. Zijn alle vragen voor een pagina beantwoord of overgeslagen, dan kan Orbit verder met schrijven.',
   },
   {
     nr: 7,
@@ -108,7 +108,7 @@ export const stappen: Stap[] = [
     titel: 'Orbit schrijft de tekst',
     aanloop: 'Orbit schrijft met de informatie van je klant en de schrijfstijl die jullie hebben gekozen.',
     tekst:
-      'De tekst beantwoordt de vragen waarvoor de pagina gepland is, met het aanbod, de uitleg en de voorbeelden van je klant. Daarna leest Orbit de tekst na en controleert of elk bedrag, elke termijn en elke garantie onderbouwd is. Noemt de tekst vijf jaar garantie, dan moet dat op de website staan of door Lindeman bevestigd zijn. Je krijgt er een titel, een omschrijving voor zoekmachines en veelgestelde vragen bij, en waar het past links naar andere pagina’s op de website.',
+      'De tekst beantwoordt de vragen waarvoor de pagina gepland is, met het aanbod, de uitleg en de voorbeelden van je klant. Daarna leest Orbit de tekst na en controleert of elk bedrag, elke termijn en elke garantie onderbouwd is. Noemt de tekst vijf jaar garantie, dan moet dat op de website staan of door je klant bevestigd zijn. Je krijgt er een titel, een omschrijving voor zoekmachines en veelgestelde vragen bij, en waar het past links naar andere pagina’s op de website.',
   },
   {
     nr: 8,
@@ -117,7 +117,7 @@ export const stappen: Stap[] = [
     titel: 'Kijk de tekst na en publiceer',
     aanloop: 'Je leest de tekst, past aan wat nodig is en bepaalt wanneer hij op de website komt.',
     tekst:
-      'Kon Orbit een bewering niet onderbouwen, zoals een prijs die Lindeman nog niet heeft bevestigd, dan staat erbij wat je moet controleren. Je past de tekst zelf aan, laat Orbit een wijziging schrijven of vraagt je klant om bevestiging. Na goedkeuring zet jij of je klant de tekst op de website en geef je het webadres door. Orbit controleert of de pagina live staat en plant de vervolgmetingen in. Op verzoek stelt Orbit ook zinnen voor om vanaf bestaande pagina’s naar de nieuwe pagina te linken.',
+      'Kon Orbit een bewering niet onderbouwen, zoals een prijs die je klant nog niet heeft bevestigd, dan staat erbij wat je moet controleren. Je past de tekst zelf aan, laat Orbit een wijziging schrijven of vraagt je klant om bevestiging. Na goedkeuring zet jij of je klant de tekst op de website en geef je het webadres door. Orbit controleert of de pagina live staat en plant de vervolgmetingen in. Op verzoek stelt Orbit ook zinnen voor om vanaf bestaande pagina’s naar de nieuwe pagina te linken.',
   },
   {
     nr: 9,
