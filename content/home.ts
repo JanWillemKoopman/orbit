@@ -31,7 +31,7 @@ export const uitgelicht: Uitgelicht[] = [
     tekst: 'Zie per klant welke teksten klaarstaan, welke vragen nog bij de klant liggen en wat je team moet oppakken.',
     link: 'Bekijk het klantenoverzicht',
     href: '/werkwijze',
-    alt: 'Het werkoverzicht van een bureau: bedrijven onder elkaar met hun zichtbaarheid in AI, de maandmeting en wat er klaarstaat om te starten.',
+    alt: 'Het werkoverzicht van Bureau Noordwind: bedrijven onder elkaar met hun zichtbaarheid in AI, de maandmeting en wat er klaarstaat om te starten.',
   },
   {
     titel: 'Meten, schrijven en opnieuw meten',
