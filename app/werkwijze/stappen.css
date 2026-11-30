@@ -19,7 +19,9 @@
   border-top: 1px solid var(--border-translucent);
 }
 .ww-nr { grid-area: nr; margin-bottom: 40px; font-family: var(--font-mono); font-size: 12px; line-height: 20px; letter-spacing: 0.02em; color: var(--accent); }
-.ww-nr span { color: var(--text-quaternary); }
+.ww-nr-totaal { color: var(--text-quaternary); }
+/* Wie het werk in de stap doet, als mono-label naast het nummer */
+.ww-wie { margin-left: 16px; text-transform: uppercase; color: var(--text-tertiary); }
 .ww-titel {
   grid-area: titel; padding-right: 32px; margin-left: -2px;
   font-size: 48px; line-height: 1; letter-spacing: -0.022em; font-weight: var(--weight-medium);
@@ -81,10 +83,12 @@
   .ww-balk-in, .ww-balk-lijst i { transition: none; }
 }
 
-/* Het overzicht van de tien stappen tussen de introductie en de eerste stap: twee rijen van vijf, met een
-   mononummer en de naam van de stap, gescheiden door dunne lijnen ------------ */
+/* Het overzicht van de tien stappen tussen de introductie en de eerste stap, in twee groepen (één keer per
+   klant, elke maand), elk met een monolabel en rijen van vijf: een mononummer en de naam van de stap,
+   gescheiden door dunne lijnen ------------ */
 
 .ww2-overzicht { margin-top: 120px; }
+.ww2-groep + .ww2-groep { margin-top: 48px; }
 .ww2-overzicht-titel { font-family: var(--font-mono); font-size: 12px; line-height: 20px; letter-spacing: 0.02em; text-transform: uppercase; font-weight: var(--weight-normal); color: var(--text-quaternary); }
 .ww2-lijst { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--border-translucent); }
 .ww2-lijst li { border-bottom: 1px solid var(--border-translucent); border-left: 1px solid var(--border-translucent); }

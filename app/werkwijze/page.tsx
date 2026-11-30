@@ -23,7 +23,10 @@ function StapSectie({ s }: { s: Stap }) {
   return (
     <section id={s.id} className="ww-stap" aria-labelledby={`${s.id}-titel`}>
       <div className="ww-kop">
-        <p className="ww-nr" aria-hidden="true">{nr(s.nr)}<span> / {stappen.length}</span></p>
+        <p className="ww-nr">
+          <span aria-hidden="true">{nr(s.nr)}<span className="ww-nr-totaal"> / {stappen.length}</span></span>
+          <span className="ww-wie"><span className="sr-only">Wie: </span>{s.wie}</span>
+        </p>
         <h2 id={`${s.id}-titel`} className="ww-titel">
           <span className="sr-only">Stap {s.nr}: </span>{s.titel}
         </h2>
@@ -47,19 +50,28 @@ export default function WerkwijzePage() {
           <CitaatScroll strong={intro.strong} rest={intro.rest} />
         </div>
 
-        {/* De tien stappen in één oogopslag: elke naam springt naar zijn stap */}
-        <nav className="ww2-overzicht" aria-labelledby="ww2-overzicht-titel">
-          <h2 id="ww2-overzicht-titel" className="ww2-overzicht-titel">{overzicht.titel}</h2>
-          <ol className="ww2-lijst">
-            {stappen.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`}>
-                  <span className="ww2-lijst-nr" aria-hidden="true">{nr(s.nr)}</span>
-                  <span className="ww2-lijst-titel">{s.titel}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
+        {/* De tien stappen in één oogopslag, in twee groepen: eenmalig per klant en elke maand. Elke naam
+            springt naar zijn stap. */}
+        <nav className="ww2-overzicht" aria-label={overzicht.titel}>
+          {overzicht.groepen.map((g, i) => {
+            const van = i === 0 ? 1 : overzicht.groepen[i - 1].tot + 1
+            const id = `ww2-groep-${i + 1}`
+            return (
+              <div className="ww2-groep" key={g.titel}>
+                <h2 id={id} className="ww2-overzicht-titel">{g.titel}</h2>
+                <ol className="ww2-lijst" start={van} aria-labelledby={id}>
+                  {stappen.filter((s) => s.nr >= van && s.nr <= g.tot).map((s) => (
+                    <li key={s.id}>
+                      <a href={`#${s.id}`}>
+                        <span className="ww2-lijst-nr" aria-hidden="true">{nr(s.nr)}</span>
+                        <span className="ww2-lijst-titel">{s.titel}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )
+          })}
         </nav>
       </div>
 
