@@ -2,21 +2,22 @@
 // (AlleKlanten), de kosten per klant (GripOpKosten), de huisstijl van een bureau zoals wij hem van de
 // website overnemen (HuisstijlVertaald), het scherm van een klant die meekijkt in de huisstijl van het
 // bureau (KijkerInHuisstijl) en wat een klant mag en hoe hij aanlevert (KlantDoetMee). Drie verzonnen
-// bureaus (VONK, .atelier en zonnig) laten zien hoe hetzelfde werkscherm in een totaal andere huisstijl
+// bureaus (VONK, .traffic en Happy Online) laten zien hoe hetzelfde werkscherm in een totaal andere huisstijl
 // staat, met de stijl van de drie grootste bureaus van Nederland als inspiratie. Opmaak in
 // app/agencies/agencies.css.
 import { Chip, Icon, Knop, Logo, Mono } from '@/components/product/ui'
 
 /* ── Whitelabel: hetzelfde scherm in drie huisstijlen ─────────────────────── */
 
-type Stijl = 'vonk' | 'atelier' | 'zonnig'
+type Stijl = 'vonk' | 'traffic' | 'happy'
 
-const BUREAUS: Record<Stijl, { naam: string; merk: string }> = {
-  // De drie van de whitelabel-illustratie: verzonnen bureaus, met de stijl van de drie grootste
-  // bureaus van Nederland als inspiratie (kleur, lettertype, hoeken, schaduw en knoppen)
-  vonk: { naam: 'VONK', merk: 'V' },
-  atelier: { naam: '.atelier', merk: '' },
-  zonnig: { naam: 'zonnig', merk: '' },
+// De drie van de whitelabel-illustratie: verzonnen bureaus, met de stijl van de drie grootste bureaus van
+// Nederland als inspiratie (kleur, lettertype, hoeken en knoppen). Elk bureau heeft zijn eigen ingelogde
+// gebruiker en team.
+const BUREAUS: Record<Stijl, { naam: string; merk: string; gebruiker: string; rol: string; team: string[] }> = {
+  vonk: { naam: 'VONK', merk: 'V', gebruiker: 'Daan Meijer', rol: 'Strateeg', team: ['DM', 'EK', '+2'] },
+  traffic: { naam: '.traffic', merk: '', gebruiker: 'Sanne de Vries', rol: 'Beheerder', team: ['SV', 'RB', '+4'] },
+  happy: { naam: 'Happy Online', merk: '', gebruiker: 'Noor el Amrani', rol: 'Contentmanager', team: ['NA', 'TV', '+3'] },
 }
 
 const MENU: { l: string; i: string; n?: string }[] = [
@@ -27,70 +28,22 @@ const MENU: { l: string; i: string; n?: string }[] = [
   { l: 'Bibliotheek', i: 'boek', n: '248' },
 ]
 
+// Gesorteerd op zichtbaarheid in AI, zoals de lijst aangeeft
 const KLANTEN = [
-  { n: 'Lindeman Warmte', i: 'LW', sub: '4 clusters · elke maand', z: '47%', d: '+10', w: '2 vragen', v: [17, 23, 30, 37, 47] },
-  { n: 'Fysio Oudwijk', i: 'FO', sub: '3 clusters · elke maand', z: '61%', d: '+11', w: 'Klaar', v: [44, 50, 52, 61] },
-  { n: 'Verbeek Bouw & Renovatie', i: 'VB', sub: '4 clusters · elke maand', z: '42%', d: '+7', w: 'Nakijken', v: [19, 27, 35, 42] },
-  { n: 'Tandartspraktijk Lunetten', i: 'TL', sub: '3 clusters · elke maand', z: '55%', d: '+10', w: 'Klaar', v: [35, 40, 45, 55] },
-  { n: 'Hoveniersbedrijf Groenrijk', i: 'HG', sub: '2 clusters · elke maand', z: '28%', d: '+4', w: '1 vraag', v: [20, 22, 24, 28] },
+  { n: 'Fysio Oudwijk', i: 'FO', sub: '3 clusters · elke maand', z: '61%', d: '+11', w: 'Klaar' },
+  { n: 'Tandartspraktijk Lunetten', i: 'TL', sub: '3 clusters · elke maand', z: '55%', d: '+10', w: 'Klaar' },
+  { n: 'Lindeman Warmte', i: 'LW', sub: '4 clusters · elke maand', z: '47%', d: '+10', w: '2 vragen' },
+  { n: 'Verbeek Bouw & Renovatie', i: 'VB', sub: '4 clusters · elke maand', z: '42%', d: '+7', w: 'Nakijken' },
+  { n: 'Hoveniersbedrijf Groenrijk', i: 'HG', sub: '2 clusters · elke maand', z: '28%', d: '+4', w: '1 vraag' },
 ]
 
-function Merkteken({ stijl }: { stijl: Stijl }) {
-  if (stijl === 'zonnig') return <Zon />
-  if (!BUREAUS[stijl].merk) return null
-  return <span className="agc-merk">{BUREAUS[stijl].merk}</span>
-}
-
-function Trend({ v }: { v: readonly number[] }) {
-  const pts = v.map((x, i) => `${(i / (v.length - 1)) * 52},${18 - ((x - 10) / 55) * 18}`).join(' ')
-  return <svg className="agc-wl-trend" width="56" height="22" viewBox="-2 -2 56 22" aria-hidden="true"><polyline points={pts} fill="none" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" /></svg>
-}
-
-/** Het beeldmerk van zonnig: een halve zon die net boven de horizon staat. */
-function Zon() {
-  return (
-    <svg className="agc-wl-zon" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
-      <path d="M3 10a6 6 0 0 1 12 0z" fill="#fce512" />
-      <path d="M0.75 11.25h16.5" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  )
-}
-
-/** Het midden van het venster van zonnig: de kerncijfers als één gele band, tabs en een rustige lijst zonder kaarten. */
-function ZonnigLijst() {
-  return (
-    <>
-      <div className="agc-wl-band">
-        <span><strong>24<small>/35</small></strong><em>pagina&apos;s in november</em></span>
-        <span><strong>7</strong><em>open vragen bij 5 klanten</em></span>
-        <span><strong>46%</strong><em>gemiddeld zichtbaar in AI</em></span>
-      </div>
-      <div className="agc-wl-lijst">
-        <div className="agc-wl-tabs">
-          <span data-on>Alle<i>12</i></span><span>Wacht op actie<i>5</i></span><span>Klaar<i>7</i></span>
-          <span className="agc-wl-sorteer">Zichtbaarheid ↓</span>
-        </div>
-        {[...KLANTEN].sort((a, b) => parseInt(b.z) - parseInt(a.z)).map((k) => (
-          <div key={k.n} className="agc-wl-rij">
-            <span className="agc-wl-av">{k.i}</span>
-            <span className="agc-wl-naam"><strong>{k.n}</strong><em>{k.sub}</em></span>
-            <span className="agc-wl-pct">{k.z}<small>{k.d}</small></span>
-            {k.w === 'Klaar'
-              ? <span className="agc-wl-chip" data-klaar><Icon naam="check" size={11} />Klaar</span>
-              : <span className="agc-wl-chip">{k.w}</span>}
-          </div>
-        ))}
-      </div>
-    </>
-  )
-}
-
-/** Hetzelfde werkoverzicht, met zijbalk, bovenbalk, kerncijfers en een tabel met trend per klant. */
+/** Hetzelfde werkoverzicht in elke huisstijl: zijbalk, bovenbalk, drie kerncijfers, tabs en een lijst met klanten. */
 function HuisstijlVenster({ stijl }: { stijl: Stijl }) {
+  const b = BUREAUS[stijl]
   return (
     <div className="agc-wl" data-stijl={stijl}>
       <aside className="agc-wl-side">
-        <span className="agc-wl-brand"><Merkteken stijl={stijl} />{BUREAUS[stijl].naam}</span>
+        <span className="agc-wl-brand">{b.merk && <span className="agc-merk">{b.merk}</span>}{b.naam}</span>
         <span className="agc-wl-zoek"><Icon naam="zoek" size={12} />Zoeken<kbd>⌘K</kbd></span>
         <span className="agc-wl-groep">Werk</span>
         {MENU.map((m, i) => (
@@ -99,37 +52,38 @@ function HuisstijlVenster({ stijl }: { stijl: Stijl }) {
         <span className="agc-wl-groep">Bureau</span>
         <span className="agc-wl-item"><Icon naam="mensen" size={13} />Team</span>
         <span className="agc-wl-item"><Icon naam="euro" size={13} />Kosten</span>
-        <span className="agc-wl-user"><i>SV</i><span>Sanne de Vries<em>Beheerder</em></span></span>
+        <span className="agc-wl-user"><i>{b.team[0]}</i><span>{b.gebruiker}<em>{b.rol}</em></span></span>
       </aside>
       <div className="agc-wl-main">
         <div className="agc-wl-top">
-          <span className="agc-wl-pad">Werk <b>›</b> <strong>Merken</strong></span>
-          <span className="agc-wl-team"><i>SV</i><i>DM</i><i>+3</i></span>
+          <span className="agc-wl-pad">Werk <b>/</b> <strong>Merken</strong></span>
+          <span className="agc-wl-team">{b.team.map((t) => <i key={t}>{t}</i>)}</span>
         </div>
         <div className="agc-wl-head">
-          <span className="agc-wl-titel">Merken<em>12 bedrijven</em></span>
+          <span className="agc-wl-titel">Merken<em>12 bedrijven · november</em></span>
           <span className="agc-wl-knoppen"><span className="agc-wl-knop">Start de maand</span><span className="agc-wl-pijl"><Icon naam="pijl" size={12} /></span></span>
         </div>
-        {stijl === 'zonnig' ? <ZonnigLijst /> : (
-          <>
-            <div className="agc-wl-kpis">
-              <span><em>Pagina&apos;s geschreven in november</em><strong>24<small>/35</small></strong><i className="agc-wl-voortgang"><i style={{ width: '69%' }} /></i></span>
-              <span><em>Openstaande vragen</em><strong>7</strong><b>bij 5 klanten</b></span>
+        <div className="agc-wl-kpis">
+          <span><em>Pagina&apos;s geschreven</em><strong>24<small>/35</small></strong><i className="agc-wl-voortgang"><i style={{ width: '69%' }} /></i></span>
+          <span><em>Open vragen</em><strong>7</strong><b>bij 5 klanten</b></span>
+          <span><em>Zichtbaar in AI</em><strong>46%</strong><b>+8 sinds juni</b></span>
+        </div>
+        <div className="agc-wl-lijst">
+          <div className="agc-wl-tabs">
+            <span data-on>Alle<i>12</i></span><span>Wacht op actie<i>5</i></span><span>Klaar<i>7</i></span>
+            <span className="agc-wl-sorteer">Zichtbaarheid ↓</span>
+          </div>
+          {KLANTEN.map((k) => (
+            <div key={k.n} className="agc-wl-rij">
+              <span className="agc-wl-av">{k.i}</span>
+              <span className="agc-wl-naam"><strong>{k.n}</strong><em>{k.sub}</em></span>
+              <span className="agc-wl-pct">{k.z}<small>{k.d}</small></span>
+              {k.w === 'Klaar'
+                ? <span className="agc-wl-chip" data-klaar><Icon naam="check" size={11} />Klaar</span>
+                : <span className="agc-wl-chip">{k.w}</span>}
             </div>
-            <div className="agc-wl-tabel">
-              <div className="agc-wl-rij agc-wl-th"><span /><span>Bedrijf</span><span>Trend</span><span>Zichtbaar</span><span>Status</span></div>
-              {KLANTEN.map((k) => (
-                <div key={k.n} className="agc-wl-rij">
-                  <span className="agc-wl-av">{k.i}</span>
-                  <span className="agc-wl-naam"><strong>{k.n}</strong><em>{k.sub}</em></span>
-                  <Trend v={k.v} />
-                  <span className="agc-wl-pct">{k.z}<small>{k.d}</small></span>
-                  <span className="agc-wl-chip" data-klaar={k.w === 'Klaar' || undefined}>{k.w}</span>
-                </div>
-              ))}
-            </div>
-          </>
-        )}
+          ))}
+        </div>
       </div>
     </div>
   )
@@ -139,9 +93,9 @@ function HuisstijlVenster({ stijl }: { stijl: Stijl }) {
 export function Huisstijlen() {
   return (
     <div className="agc-wl-comp">
-      <div className="agc-wl-pos agc-wl-pos-1"><HuisstijlVenster stijl="atelier" /></div>
+      <div className="agc-wl-pos agc-wl-pos-1"><HuisstijlVenster stijl="traffic" /></div>
       <div className="agc-wl-pos agc-wl-pos-2"><HuisstijlVenster stijl="vonk" /></div>
-      <div className="agc-wl-pos agc-wl-pos-3"><HuisstijlVenster stijl="zonnig" /></div>
+      <div className="agc-wl-pos agc-wl-pos-3"><HuisstijlVenster stijl="happy" /></div>
     </div>
   )
 }
