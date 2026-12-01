@@ -239,62 +239,59 @@
 [data-stijl='atelier'] .agc-wl-th { padding: 0 14px; }
 [data-stijl='atelier'] .agc-wl-rij { min-height: 44px; }
 
-/* zonnig: diep marineblauw met geel. Een blauwe zijbalk met een gele pil, rijen als ronde lichte kaarten met een
-   zachte blauwe schaduw, vette koppen en een gele pilknop. */
+/* zonnig: diep marineblauw met geel. Een blauwe zijbalk met een halve zon als beeldmerk, een witte werkruimte zonder
+   losse kaarten, de kerncijfers als één gele band en een lijst met haarlijnen. Geel staat alleen op wat aandacht vraagt. */
 .agc-wl[data-stijl='zonnig'] {
-  --wl-bg: #ffffff; --wl-side: #070733; --wl-text: #070733; --wl-muted: #8f90a6; --wl-line: #e4e4ec;
-  --wl-accent: #fce512; --wl-ink: #070733; --wl-radius: 16px; --wl-knop-radius: var(--radius-pill);
+  --wl-bg: #ffffff; --wl-side: #070733; --wl-text: #070733; --wl-muted: #6e6f8a; --wl-line: #e9e9f0;
+  --wl-accent: #fce512; --wl-ink: #070733; --wl-radius: 10px; --wl-knop-radius: var(--radius-pill);
   font-family: 'Avenir Next', Montserrat, var(--font-sans);
-  border-radius: 28px; box-shadow: 0 0 0 1px rgba(7, 7, 51, 0.5), 0 40px 90px rgba(7, 7, 51, 0.7);
+  border-radius: 20px; box-shadow: 0 0 0 1px rgba(7, 7, 51, 0.5), 0 40px 90px rgba(0, 0, 0, 0.55);
 }
-[data-stijl='zonnig'] .agc-wl-side { border-right: 0; padding: 20px 12px; }
-[data-stijl='zonnig'] .agc-wl-brand { color: #ffffff; font-size: 19px; font-weight: 800; letter-spacing: -0.03em; }
-[data-stijl='zonnig'] .agc-wl-brand::after { content: ''; width: 7px; height: 7px; margin-left: -6px; margin-top: -10px; border-radius: 50%; background: #fce512; }
-[data-stijl='zonnig'] .agc-wl-item { color: rgba(255, 255, 255, 0.7); border-radius: var(--radius-pill); padding: 7px 12px; font-weight: 600; }
-[data-stijl='zonnig'] .agc-wl-item[data-on] { background: #fce512; color: #070733; }
-[data-stijl='zonnig'] .agc-wl-main { background: #f2f2f5; }
-[data-stijl='zonnig'] .agc-wl-titel { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; }
-[data-stijl='zonnig'] .agc-wl-knop { font-weight: 700; height: 34px; padding: 0 16px; box-shadow: 0 6px 16px rgba(252, 229, 18, 0.35); }
-[data-stijl='zonnig'] .agc-wl-tabel { gap: 8px; }
-[data-stijl='zonnig'] .agc-wl-rij { padding: 0 14px; border-radius: 16px; background: #ffffff; border-top: 0 !important; box-shadow: 0 6px 18px rgba(7, 7, 51, 0.08); }
-[data-stijl='zonnig'] .agc-wl-rij strong { font-weight: 700; }
-[data-stijl='zonnig'] .agc-wl-balk { height: 6px; background: #e4e4ec; }
-[data-stijl='zonnig'] .agc-wl-balk i { background: #070733; }
-[data-stijl='zonnig'] .agc-wl-chip { background: #070733; color: #ffffff; font-weight: 600; }
-[data-stijl='zonnig'] .agc-wl-chip[data-klaar] { background: #fce512; color: #070733; }
-.agc-wl[data-stijl='zonnig'] { --wl-graph: #004fc4; }
-[data-stijl='zonnig'] .agc-wl-zoek { border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.08); box-shadow: none; color: rgba(255, 255, 255, 0.6); }
-[data-stijl='zonnig'] .agc-wl-groep { color: rgba(255, 255, 255, 0.5); }
+[data-stijl='zonnig'] .agc-wl-side { border-right: 0; padding: 18px 12px 14px; }
+[data-stijl='zonnig'] .agc-wl-brand { gap: 8px; padding-bottom: 16px; color: #ffffff; font-size: 18px; font-weight: 800; letter-spacing: -0.035em; }
+[data-stijl='zonnig'] .agc-wl-zon { flex-shrink: 0; margin-top: 2px; }
+[data-stijl='zonnig'] .agc-wl-zoek { border-radius: 8px; background: rgba(255, 255, 255, 0.07); box-shadow: none; color: rgba(255, 255, 255, 0.55); }
+[data-stijl='zonnig'] .agc-wl-groep { padding-top: 12px; color: rgba(255, 255, 255, 0.45); }
+[data-stijl='zonnig'] .agc-wl-item { padding: 6px 8px; border-radius: 8px; color: rgba(255, 255, 255, 0.68); font-weight: 500; }
 [data-stijl='zonnig'] .agc-wl-item em { color: inherit; }
-[data-stijl='zonnig'] .agc-wl-user { border-top-color: rgba(255, 255, 255, 0.12); color: #ffffff; }
-[data-stijl='zonnig'] .agc-wl-user em { color: rgba(255, 255, 255, 0.55); }
+[data-stijl='zonnig'] .agc-wl-item[data-on] { background: rgba(255, 255, 255, 0.1); color: #ffffff; font-weight: 600; }
+[data-stijl='zonnig'] .agc-wl-item[data-on] svg { color: #fce512; opacity: 1; }
+[data-stijl='zonnig'] .agc-wl-user { border-top-color: rgba(255, 255, 255, 0.1); color: #ffffff; }
+[data-stijl='zonnig'] .agc-wl-user em { color: rgba(255, 255, 255, 0.5); }
 [data-stijl='zonnig'] .agc-wl-user i { background: #fce512; color: #070733; }
-[data-stijl='zonnig'] .agc-wl-top { border-bottom: 0; }
-[data-stijl='zonnig'] .agc-wl-team i { background: #070733; color: #ffffff; box-shadow: 0 0 0 2px #f2f2f5; }
-[data-stijl='zonnig'] .agc-wl-kpis > span { border-radius: 16px; background: #ffffff; box-shadow: 0 6px 18px rgba(7, 7, 51, 0.08); }
-[data-stijl='zonnig'] .agc-wl-kpis > span:first-child { background: #070733; }
-[data-stijl='zonnig'] .agc-wl-kpis > span:first-child em { color: rgba(255, 255, 255, 0.6); }
-[data-stijl='zonnig'] .agc-wl-kpis > span:first-child strong { color: #ffffff; }
-[data-stijl='zonnig'] .agc-wl-kpis > span:first-child b { color: #fce512; }
-[data-stijl='zonnig'] .agc-wl-kpis strong { font-weight: 800; }
-[data-stijl='zonnig'] .agc-wl-av { background: #e8e8f2; color: #070733; }
-[data-stijl='zonnig'] .agc-wl-th { padding: 0 14px; }
-[data-stijl='zonnig'] .agc-wl-rij { min-height: 44px; }
-/* De grafiek in het venster van zonnig */
-.agc-wl-grafiek { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 8px; border-radius: 16px; background: #ffffff; box-shadow: 0 6px 18px rgba(7, 7, 51, 0.08); }
-.agc-wl-grafiek-kop { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.agc-wl-grafiek-kop > span { display: flex; flex-direction: column; gap: 2px; }
-.agc-wl-grafiek-kop em { font-style: normal; font-size: 10.5px; color: #8f90a6; }
-.agc-wl-grafiek-kop strong { font-size: 20px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #070733; }
-.agc-wl-grafiek-kop small { font-size: 11px; font-weight: 500; color: #8f90a6; }
-.agc-wl-grafiek-kop b { padding: 3px 8px; border-radius: var(--radius-pill); background: #fce512; color: #070733; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
-.agc-wl-grafiek svg { width: 100%; height: 70px; overflow: visible; }
-.agc-wl-raster { stroke: #e4e4ec; stroke-width: 1; stroke-dasharray: 2 3; }
-.agc-wl-vlak { fill: rgba(0, 79, 196, 0.1); }
-.agc-wl-lijn { fill: none; stroke: #070733; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.agc-wl-punt { fill: #fce512; stroke: #070733; stroke-width: 2; vector-effect: non-scaling-stroke; }
-.agc-wl-grafiek text { font-size: 9px; fill: #8f90a6; }
-[data-stijl='atelier'] .agc-wl-th, [data-stijl='zonnig'] .agc-wl-th { min-height: 20px; background: none; box-shadow: none; }
+[data-stijl='zonnig'] .agc-wl-main { gap: 16px; }
+[data-stijl='zonnig'] .agc-wl-top { border-bottom-color: #e9e9f0; }
+[data-stijl='zonnig'] .agc-wl-pad strong { font-weight: 700; }
+[data-stijl='zonnig'] .agc-wl-team { gap: 3px; }
+[data-stijl='zonnig'] .agc-wl-team i { width: 22px; height: 22px; margin-left: 0; background: #e9e9f0; color: #070733; box-shadow: 0 0 0 2px #ffffff; }
+[data-stijl='zonnig'] .agc-wl-titel { font-size: 26px; line-height: 1.1; font-weight: 800; letter-spacing: -0.035em; }
+[data-stijl='zonnig'] .agc-wl-titel em { margin-top: 2px; }
+[data-stijl='zonnig'] .agc-wl-knop { height: 32px; padding: 0 15px; background: #070733; color: #ffffff; font-weight: 700; }
+
+/* De kerncijfers: één gele band met drie getallen, gescheiden door een donkere haarlijn */
+.agc-wl-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 12px 0; border-radius: 12px; background: #fce512; color: #070733; }
+.agc-wl-band > span { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 0 14px; }
+.agc-wl-band > span + span { border-left: 1px solid rgba(7, 7, 51, 0.18); }
+.agc-wl-band strong { font-size: 24px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.agc-wl-band small { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; opacity: 0.55; }
+.agc-wl-band em { font-style: normal; font-size: 10.5px; line-height: 1.3; font-weight: 500; color: rgba(7, 7, 51, 0.72); }
+
+/* De lijst: tabs met een onderstreping, daarna rijen met haarlijnen in plaats van kaarten */
+.agc-wl-lijst { display: flex; flex-direction: column; }
+.agc-wl-tabs { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid #e9e9f0; font-size: 11.5px; font-weight: 600; color: #6e6f8a; white-space: nowrap; }
+.agc-wl-tabs > span { display: inline-flex; align-items: center; gap: 5px; padding: 0 0 8px; margin-bottom: -1px; }
+.agc-wl-tabs i { font-style: normal; font-size: 10px; font-weight: 500; color: #9a9bb0; font-variant-numeric: tabular-nums; }
+.agc-wl-tabs > span[data-on] { color: #070733; box-shadow: inset 0 -2px 0 #070733; }
+.agc-wl-tabs .agc-wl-sorteer { margin-left: auto; font-weight: 500; font-size: 10.5px; color: #9a9bb0; }
+[data-stijl='zonnig'] .agc-wl-rij { grid-template-columns: 26px minmax(0, 1fr) 44px 74px; gap: 12px; min-height: 48px; border-top: 0; border-bottom: 1px solid #f0f0f5; }
+[data-stijl='zonnig'] .agc-wl-rij:last-child { border-bottom: 0; }
+[data-stijl='zonnig'] .agc-wl-rij strong { font-weight: 700; }
+[data-stijl='zonnig'] .agc-wl-av { width: 26px; height: 26px; border-radius: 8px; background: #f0f0f5; color: #070733; font-weight: 700; }
+[data-stijl='zonnig'] .agc-wl-pct { font-weight: 700; }
+[data-stijl='zonnig'] .agc-wl-pct small { color: #1f7a3d; font-weight: 600; }
+[data-stijl='zonnig'] .agc-wl-chip { gap: 4px; height: 22px; padding: 0 9px; background: #fce512; color: #070733; font-weight: 700; font-size: 11px; }
+[data-stijl='zonnig'] .agc-wl-chip[data-klaar] { padding: 0; background: none; color: #6e6f8a; font-weight: 500; }
+[data-stijl='atelier'] .agc-wl-th { min-height: 20px; background: none; box-shadow: none; }
 
 /* Breekpunten --------------------------------------------------------------- */
 @media (max-width: 1199px) {

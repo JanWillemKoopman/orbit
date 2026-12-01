@@ -36,6 +36,7 @@ const KLANTEN = [
 ]
 
 function Merkteken({ stijl }: { stijl: Stijl }) {
+  if (stijl === 'zonnig') return <Zon />
   if (!BUREAUS[stijl].merk) return null
   return <span className="agc-merk">{BUREAUS[stijl].merk}</span>
 }
@@ -45,31 +46,42 @@ function Trend({ v }: { v: readonly number[] }) {
   return <svg className="agc-wl-trend" width="56" height="22" viewBox="-2 -2 56 22" aria-hidden="true"><polyline points={pts} fill="none" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" /></svg>
 }
 
-// Het aantal AI-vragen (van de 30) waarin Lindeman Warmte genoemd wordt, per maand
-const ZICHTBAAR = [6, 8, 11, 15, 19]
-
-/** Grafiek in het venster van zonnig: de toename van de AI-vragen waarin de klant zichtbaar is. */
-function Zichtbaar() {
-  const W = 300, H = 56
-  const x = (i: number) => (i / (ZICHTBAAR.length - 1)) * W
-  const y = (v: number) => H - ((v - 4) / 16) * H
-  const lijn = ZICHTBAAR.map((v, i) => `${x(i)},${y(v)}`).join(' ')
+/** Het beeldmerk van zonnig: een halve zon die net boven de horizon staat. */
+function Zon() {
   return (
-    <div className="agc-wl-grafiek">
-      <div className="agc-wl-grafiek-kop">
-        <span><em>AI-vragen waarin Lindeman Warmte genoemd wordt</em><strong>19<small> van 30</small></strong></span>
-        <b>+13 sinds juni</b>
+    <svg className="agc-wl-zon" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
+      <path d="M3 10a6 6 0 0 1 12 0z" fill="#fce512" />
+      <path d="M0.75 11.25h16.5" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+/** Het midden van het venster van zonnig: de kerncijfers als één gele band, tabs en een rustige lijst zonder kaarten. */
+function ZonnigLijst() {
+  return (
+    <>
+      <div className="agc-wl-band">
+        <span><strong>24<small>/35</small></strong><em>pagina&apos;s in november</em></span>
+        <span><strong>7</strong><em>open vragen bij 5 klanten</em></span>
+        <span><strong>46%</strong><em>gemiddeld zichtbaar in AI</em></span>
       </div>
-      <svg viewBox={`-4 -6 ${W + 8} ${H + 22}`} preserveAspectRatio="none" aria-hidden="true">
-        {[0, 1, 2].map((r) => <line key={r} x1="0" x2={W} y1={(H / 2) * r} y2={(H / 2) * r} className="agc-wl-raster" />)}
-        <polygon points={`0,${H} ${lijn} ${W},${H}`} className="agc-wl-vlak" />
-        <polyline points={lijn} className="agc-wl-lijn" />
-        <circle cx={x(ZICHTBAAR.length - 1)} cy={y(19)} r="4" className="agc-wl-punt" />
-        {['jun', 'jul', 'aug', 'sep', 'okt'].map((m, i) => (
-          <text key={m} x={x(i)} y={H + 14} textAnchor={i === 0 ? 'start' : i === 4 ? 'end' : 'middle'}>{m}</text>
+      <div className="agc-wl-lijst">
+        <div className="agc-wl-tabs">
+          <span data-on>Alle<i>12</i></span><span>Wacht op actie<i>5</i></span><span>Klaar<i>7</i></span>
+          <span className="agc-wl-sorteer">Zichtbaarheid ↓</span>
+        </div>
+        {[...KLANTEN].sort((a, b) => parseInt(b.z) - parseInt(a.z)).map((k) => (
+          <div key={k.n} className="agc-wl-rij">
+            <span className="agc-wl-av">{k.i}</span>
+            <span className="agc-wl-naam"><strong>{k.n}</strong><em>{k.sub}</em></span>
+            <span className="agc-wl-pct">{k.z}<small>{k.d}</small></span>
+            {k.w === 'Klaar'
+              ? <span className="agc-wl-chip" data-klaar><Icon naam="check" size={11} />Klaar</span>
+              : <span className="agc-wl-chip">{k.w}</span>}
+          </div>
         ))}
-      </svg>
-    </div>
+      </div>
+    </>
   )
 }
 
@@ -98,23 +110,26 @@ function HuisstijlVenster({ stijl }: { stijl: Stijl }) {
           <span className="agc-wl-titel">Merken<em>12 bedrijven</em></span>
           <span className="agc-wl-knoppen"><span className="agc-wl-knop">Start de maand</span><span className="agc-wl-pijl"><Icon naam="pijl" size={12} /></span></span>
         </div>
-        <div className="agc-wl-kpis">
-          <span><em>Pagina&apos;s geschreven in november</em><strong>24<small>/35</small></strong><i className="agc-wl-voortgang"><i style={{ width: '69%' }} /></i></span>
-          <span><em>Openstaande vragen</em><strong>7</strong><b>bij 5 klanten</b></span>
-        </div>
-        {stijl === 'zonnig' && <Zichtbaar />}
-        <div className="agc-wl-tabel">
-          <div className="agc-wl-rij agc-wl-th"><span /><span>Bedrijf</span><span>Trend</span><span>Zichtbaar</span><span>Status</span></div>
-          {KLANTEN.map((k) => (
-            <div key={k.n} className="agc-wl-rij">
-              <span className="agc-wl-av">{k.i}</span>
-              <span className="agc-wl-naam"><strong>{k.n}</strong><em>{k.sub}</em></span>
-              <Trend v={k.v} />
-              <span className="agc-wl-pct">{k.z}<small>{k.d}</small></span>
-              <span className="agc-wl-chip" data-klaar={k.w === 'Klaar' || undefined}>{k.w}</span>
+        {stijl === 'zonnig' ? <ZonnigLijst /> : (
+          <>
+            <div className="agc-wl-kpis">
+              <span><em>Pagina&apos;s geschreven in november</em><strong>24<small>/35</small></strong><i className="agc-wl-voortgang"><i style={{ width: '69%' }} /></i></span>
+              <span><em>Openstaande vragen</em><strong>7</strong><b>bij 5 klanten</b></span>
             </div>
-          ))}
-        </div>
+            <div className="agc-wl-tabel">
+              <div className="agc-wl-rij agc-wl-th"><span /><span>Bedrijf</span><span>Trend</span><span>Zichtbaar</span><span>Status</span></div>
+              {KLANTEN.map((k) => (
+                <div key={k.n} className="agc-wl-rij">
+                  <span className="agc-wl-av">{k.i}</span>
+                  <span className="agc-wl-naam"><strong>{k.n}</strong><em>{k.sub}</em></span>
+                  <Trend v={k.v} />
+                  <span className="agc-wl-pct">{k.z}<small>{k.d}</small></span>
+                  <span className="agc-wl-chip" data-klaar={k.w === 'Klaar' || undefined}>{k.w}</span>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </div>
   )
