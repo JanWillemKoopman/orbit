@@ -1,0 +1,58 @@
+{
+  "stem": "nl_NL-ronnie-medium (Piper, CC0)",
+  "zinnen": [
+    {
+      "id": "v01",
+      "stap": 0,
+      "tekst": "Je klant wil weten of ChatGPT hem aanraadt. Met Orbit laat je het zien."
+    },
+    {
+      "id": "v02",
+      "stap": 1,
+      "tekst": "Vul naam en website in. Orbit onderzoekt het bedrijf en zijn concurrenten."
+    },
+    {
+      "id": "v03",
+      "stap": 2,
+      "tekst": "Met je klant kies je waar de groei moet komen."
+    },
+    {
+      "id": "v04",
+      "stap": 3,
+      "tekst": "Per onderwerp stelt Orbit dertig vragen die klanten echt stellen. Elk cijfer krijgt een marge."
+    },
+    {
+      "id": "v05",
+      "stap": 3,
+      "tekst": "Bij deze vraag noemt ChatGPT twee concurrenten. Je klant niet."
+    },
+    {
+      "id": "v06",
+      "stap": 4,
+      "tekst": "Die gemiste vraag zet je in het contentplan."
+    },
+    {
+      "id": "v07",
+      "stap": 6,
+      "tekst": "Wat alleen je klant weet, vraag je op via een link, zonder account."
+    },
+    {
+      "id": "v08",
+      "stap": 7,
+      "tekst": "Orbit schrijft een tekst die precies die vraag beantwoordt. Een garantie zonder bron wordt geel, tot jij hem bevestigt."
+    },
+    {
+      "id": "v09",
+      "stap": 9,
+      "tekst": "Twee en vier weken na publicatie meet Orbit opnieuw. Deze keer noemt ChatGPT je klant wel."
+    },
+    {
+      "id": "v10",
+      "stap": 10,
+      "tekst": "Elke maand een verslag met jouw bureaunaam. Zo wordt AI-zichtbaarheid een vaste dienst."
+    }
+  ],
+  "uitspraak": {
+    "AI-zichtbaarheid": "A.I.-zichtbaarheid"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "fps": 30,
+  "duurSeconden": 60,
+  "uitleg": "Starttijd van elke zin van de voice-over, in seconden. De duur staat in vo-duur.json (uit scripts/voiceover.py). De scènes en de ondertitels rekenen hiermee.",
+  "start": {
+    "v01": 0.7,
+    "v02": 6.55,
+    "v03": 12.1,
+    "v04": 14.95,
+    "v05": 21.45,
+    "v06": 26.95,
+    "v07": 31.45,
+    "v08": 36.05,
+    "v09": 44.75,
+    "v10": 52.0
+  }
+}

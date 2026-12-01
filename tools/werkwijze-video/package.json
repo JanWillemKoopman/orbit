@@ -1,0 +1,22 @@
+{
+  "name": "orbit-werkwijze-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Productvideo van 60 seconden voor /werkwijze, gebouwd met Remotion uit echte onderdelen van ORBIT ENGINE.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Werkwijze out/orbit-werkwijze.mp4",
+    "still": "remotion still src/index.ts Werkwijze out/still.png"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/media-utils": "^4.0.548",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.2",
+    "typescript": "^5.8.3"
+  }
+}

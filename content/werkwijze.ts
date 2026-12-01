@@ -30,6 +30,21 @@ export const intro = {
   rest: 'Hieronder zie je hoe Orbit het bedrijf onderzoekt, de zichtbaarheid in AI meet en teksten schrijft. Je leest ook waar jouw team en je klant bij betrokken zijn.',
 }
 
+// De video van één minuut tussen de introductie en het overzicht (gemaakt in tools/werkwijze-video). Hij
+// loopt de tien stappen door met de echte schermen van Orbit en een fictief voorbeeldbedrijf; dat staat er
+// in de tekst bij, zodat niemand de cijfers voor een echte meting aanziet.
+export const video = {
+  titel: 'De werkwijze in één minuut',
+  tekst: 'Van het eerste onderzoek tot het maandverslag, met de echte schermen van Orbit en een fictief voorbeeldbedrijf.',
+  label: 'Bekijk de video',
+  duur: '1:00',
+  beschrijving:
+    'Video van één minuut over de werkwijze van Orbit: een bureau voegt een klant toe, meet bij welke vragen ChatGPT de klant noemt, zet een gemiste vraag in het contentplan, laat de tekst schrijven, controleert hem en ziet na publicatie wat er veranderde.',
+  bron: '/video/werkwijze-demo.mp4',
+  poster: '/video/werkwijze-demo-poster.webp',
+  ondertitels: '/video/werkwijze-demo.nl.vtt',
+}
+
 // Kop boven het overzicht van de tien stappen, direct onder de introductie.
 export const overzicht = { titel: 'De tien stappen' }
 
