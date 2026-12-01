@@ -23,7 +23,7 @@ export const meta = {
   title: 'Voor bureaus',
   zoektitel: 'AI-zichtbaarheid als vaste dienst van je bureau – Orbit',
   description:
-    'Meet de zichtbaarheid van je klanten in AI, plan content en laat teksten schrijven. Een maandelijkse dienst, in de huisstijl van je bureau.',
+    'Lever AI-zichtbaarheid als maandelijkse dienst: metingen, nieuwe pagina’s en een maandverslag, in de huisstijl van je bureau. AI tegen kostprijs.',
 }
 
 export const hero = {
@@ -34,30 +34,30 @@ export const hero = {
 // Het blok direct onder de hero: de kern van het aanbod in één alinea, met vier voordelen die elk
 // terugkomen als sectie verderop. Op desktop de korte titel met een regel uitleg, op mobiel de lange titel.
 export const usp: { titel: string; tekst: string; demo: string; punten: Usp[] } = {
-  titel: 'Orbit helpt je team met onderzoek, metingen en content.',
+  titel: 'AI-zichtbaarheid voor al je klanten, vanuit één account.',
   tekst:
-    'Wil je klanten helpen om vaker genoemd te worden in ChatGPT en andere AI-assistenten? Met Orbit meet je hun zichtbaarheid, plan je content en laat je teksten schrijven. Je biedt dit aan als maandelijkse dienst, met een platform in de huisstijl van je bureau.',
+    'Orbit meet hoe vaak ChatGPT en andere AI-assistenten je klanten noemen, stelt pagina’s voor en schrijft ze. Jij levert dat als maandelijkse dienst onder de naam van je bureau, en je team houdt tijd over voor het gesprek met de klant.',
   demo: 'Probeer Orbit gratis',
   punten: [
     {
       kort: 'Je eigen huisstijl',
-      titel: 'Een platform met jouw uitstraling',
-      uitleg: 'Je team en klanten zien jouw logo, kleuren en lettertypes. De vormgeving is inbegrepen.',
+      titel: 'In de huisstijl van je bureau',
+      uitleg: 'Je team en je klanten werken in een omgeving met het logo en de kleuren van je bureau.',
     },
     {
-      kort: 'Onbeperkt klanten',
-      titel: 'Overzicht over al je klantwerk',
-      uitleg: 'Zie wat er per klant moet gebeuren en zet het schrijfwerk voor meerdere klanten tegelijk in gang.',
+      kort: 'Al je klanten',
+      titel: 'Al je klanten in één overzicht',
+      uitleg: 'Voeg onbeperkt klanten toe en start het schrijfwerk voor meerdere klanten tegelijk.',
     },
     {
       kort: 'Samen met je klant',
       titel: 'Haal de kennis bij je klant op',
-      uitleg: 'Laat je klant informatie aanvullen via een link. Geef desgewenst toegang tot de eigen bedrijfsomgeving.',
+      uitleg: 'Je klant vult informatie aan via een link, zonder account. Meekijken kan ook.',
     },
     {
       kort: 'Kosten en tarieven',
       titel: 'Jij bepaalt wat je klant betaalt',
-      uitleg: 'Je betaalt het AI-gebruik zonder opslag van Orbit. Het tarief voor jouw dienstverlening bepaal je zelf.',
+      uitleg: 'Je betaalt het AI-gebruik tegen kostprijs. Wat je klant betaalt, bepaal je zelf.',
     },
   ],
 }
@@ -67,12 +67,12 @@ export const usp: { titel: string; tekst: string; demo: string; punten: Usp[] } 
 export const whitelabel = {
   id: 'whitelabel',
   label: 'Jouw huisstijl',
-  titel: 'Laat je klanten werken in een herkenbare omgeving.',
+  titel: 'Orbit in de huisstijl van je bureau.',
   tekst:
-    'We richten Orbit in met het logo, de kleuren en de lettertypes van je bureau. Ook de knoppen en andere onderdelen krijgen een passende vormgeving. Zo sluit het platform aan op de uitstraling die je klanten al kennen. Wij verzorgen dit voor je; het is inbegrepen.',
+    'We kijken naar de website van je bureau en vertalen die huisstijl naar Orbit: je logo, je kleuren, je lettertype en de vorm van knoppen en kaarten. Je klant herkent jouw bureau zodra hij inlogt. Het inrichten doen wij, zonder extra kosten.',
   beeld: {
     titel: 'Zo kan Orbit eruitzien voor jouw bureau',
-    tekst: 'Deze drie voorbeelden laten zien hoe hetzelfde scherm eruitziet met een ander logo, andere kleuren en andere lettertypes.',
+    tekst: 'Hetzelfde scherm in de huisstijl van drie verschillende bureaus.',
     alt: 'Hetzelfde werkoverzicht drie keer, in de huisstijl van drie bureaus: warm donker met een schreefletter, wit met fel oranje en marineblauw met geel.',
   },
 }
@@ -81,9 +81,9 @@ export const whitelabel = {
 export const overzicht = {
   id: 'overzicht',
   label: 'Overzicht',
-  titel: 'Zie welk klantwerk aandacht nodig heeft.',
+  titel: 'Zie in één scherm waar het werk wacht.',
   tekst:
-    'Welke klant moet nog informatie aanleveren? Welke teksten kun je nakijken en wat is klaar voor publicatie? Je ziet het voor al je klanten bij elkaar. Je kunt onbeperkt bedrijven toevoegen en het geplande schrijfwerk voor meerdere klanten tegelijk starten. Dat scheelt steeds wisselen tussen afzonderlijke klantomgevingen.',
+    'Per klant zie je of er nog vragen openstaan, welke teksten je kunt nakijken en wat klaar is om te publiceren. Het geplande schrijfwerk start je voor meerdere klanten tegelijk, zonder steeds van klantomgeving te wisselen.',
   link: { label: 'Bekijk hoe je met Orbit werkt', href: '/werkwijze' },
   beeld: {
     titel: 'Dit staat er voor je team klaar',
@@ -95,8 +95,8 @@ export const overzicht = {
 // Grote tussenzin tussen het werkoverzicht en de twee secties: het vetgedrukte deel in het wit, de rest in
 // grijs, en de woorden lichten op tijdens het scrollen.
 export const statement = {
-  strong: 'Je wilt meer klanten kunnen helpen, maar onderzoek en schrijven kosten tijd.',
-  rest: 'Orbit neemt een groot deel van dat werk over. Je team bespreekt de wensen met de klant, beoordeelt de teksten en geeft advies over de volgende stap.',
+  strong: 'Vroeg of laat vraagt een klant of hij in ChatGPT te vinden is.',
+  rest: 'Met Orbit beantwoord je die vraag en maak je er een vaste maanddienst van. Orbit doet het meeste onderzoek en schrijfwerk, je team voert het gesprek met de klant.',
 }
 
 // Twee secties met een illustratie en tekst naast elkaar; de tweede is gespiegeld.
@@ -106,7 +106,7 @@ export const secties = [
     label: 'Samenwerken met je klant',
     titel: 'Gebruik wat je klant over zijn bedrijf weet.',
     tekst:
-      'Een goede tekst vertelt ook wat je niet op de website vindt. Daarom vraagt Orbit je klant bijvoorbeeld naar prijzen, de werkwijze of een recente opdracht. Je stuurt de vragen via een link en de antwoorden worden gebruikt bij het schrijven. Wil je klant ook de voortgang bekijken? Dan geef je toegang tot de eigen bedrijfsomgeving.',
+      'Een goede tekst vertelt ook wat niet op de website staat. Daarom vraagt Orbit je klant bijvoorbeeld naar prijzen, de werkwijze of een recente opdracht. Je stuurt de vragen via een link en Orbit gebruikt de antwoorden bij het schrijven. Wil je klant de voortgang volgen, dan geef je hem toegang tot zijn eigen bedrijf in Orbit.',
     punten: [
       'Je klant heeft alleen toegang tot het eigen bedrijf',
       'Jij bepaalt of je klant informatie mag aanvullen en teksten mag goedkeuren',
@@ -120,7 +120,7 @@ export const secties = [
     label: 'Kosten',
     titel: 'Je bepaalt zelf de prijs van je dienst.',
     tekst:
-      'Het AI-gebruik betaal je rechtstreeks aan de aanbieders, zonder opslag van Orbit. De kosten hangen af van hoeveel je meet en laat schrijven. Daarnaast maak je met ons een afspraak over het gebruik van het platform. Jij bepaalt wat je klanten betalen voor het complete pakket van content, metingen en advies.',
+      'Het AI-gebruik loopt via de eigen API key van je bureau, bij OpenAI en eventueel Gemini. Je betaalt de kostprijs, zonder opslag van Orbit, en hoeveel dat is hangt af van hoeveel je meet en laat schrijven. Voor het platform maak je een afspraak met ons. Wat je klanten voor je dienst betalen, bepaal je zelf.',
     punten: [
       'Geen opslag van Orbit op je AI-gebruik',
       'Inzicht in de AI-kosten per klant, met een maandelijks kostenoverzicht',
@@ -135,7 +135,7 @@ export const secties = [
 export const verder = {
   id: 'verder',
   titel: 'Gebouwd voor teams met meerdere klanten.',
-  tekst: 'Van toegang voor collega’s tot rapportages voor klanten: Orbit helpt je om het werk voor verschillende bedrijven naast elkaar te organiseren.',
+  tekst: 'Wat er verder geregeld is als je voor veel klanten tegelijk werkt.',
   punten: [
     {
       icoon: 'slot',
@@ -160,7 +160,7 @@ export const verder = {
     {
       icoon: 'boek',
       titel: 'Bouw kennis op van een branche',
-      tekst: 'Werk je voor meerdere bedrijven in dezelfde branche? Orbit kan gecontroleerde branchekennis opnieuw gebruiken. Die kennis wordt niet gedeeld met andere bureaus.',
+      tekst: 'Werk je voor meerdere installateurs, dan kan Orbit de vakkennis die je al hebt gecontroleerd opnieuw gebruiken. Andere bureaus zien die kennis niet.',
     },
     {
       icoon: 'wereld',
@@ -172,6 +172,6 @@ export const verder = {
 
 // De afsluiter van deze pagina: een eigen kop en zin, met daaronder de knop Gratis uitproberen.
 export const afsluiter = {
-  title: 'Ontdek wat Orbit voor jouw bureau kan doen',
-  description: 'Begin gratis met één klant. Laat het bedrijf onderzoeken, meet de zichtbaarheid voor één onderwerp in ChatGPT en laat een eerste tekst schrijven.',
+  title: 'Probeer Orbit met een van je klanten',
+  description: 'Orbit onderzoekt één klant, meet één onderwerp in ChatGPT en schrijft een eerste tekst. Gratis, zonder eigen API key.',
 }
