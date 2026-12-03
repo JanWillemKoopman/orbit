@@ -147,7 +147,9 @@ def passing(p0):
     return schaal, np.array([W / 2, H / 2]) - (lo + hi) / 2 * schaal
 
 
-def teken(t, p0, fit):
+def punten(t, p0, fit):
+    """Per bolletje: schermpositie, straal (px), helderheid en diepte. Los van het tekenen, zodat de overgang naar
+    het zwarte gat (overgang.py) dezelfde bolletjes kan gebruiken."""
     schaal, verschuiving = fit
     P, maat, n, f2 = veld(t, p0)
     cam = camera(t)
@@ -164,11 +166,26 @@ def teken(t, p0, fit):
     # geleidelijk in het donker
     niveau = (0.70 + 0.62 * (vlak - 1)) * (1 - 0.62 * diep ** 1.3) + 0.22 * f2 + 0.20 * np.clip(diep * 3, 0, 1) * (1 - diep)
     niveau = np.clip(niveau, 0.20, 1.08)
+    return xy, straal, niveau, d
 
-    L = norm([LICHT @ r, LICHT @ up, -(LICHT @ f)])
+
+def licht_camera(t=0.0):
+    pos, f, r, up = camera(t)
+    return norm([LICHT @ r, LICHT @ up, -(LICHT @ f)])
+
+
+def teken(t, p0, fit):
+    xy, straal, niveau, d = punten(t, p0, fit)
+    return teken_punten(xy, straal, niveau, d, licht_camera(t))
+
+
+def teken_punten(xy, straal, niveau, d, L):
+    """Tekent bolletjes (ver eerst) als satijnmatte bolletjes met licht van linksboven."""
     Hh = norm(L + np.array([0, 0, 1.0]))
     canvas = np.zeros((H * SS, W * SS, 3))
     for i in np.argsort(-d):
+        if straal[i] < 0.15:
+            continue
         cx, cy, rr = xy[i, 0] * SS, xy[i, 1] * SS, straal[i] * SS
         x0, x1 = int(math.floor(cx - rr - 1)), int(math.ceil(cx + rr + 1))
         y0, y1 = int(math.floor(cy - rr - 1)), int(math.ceil(cy + rr + 1))
