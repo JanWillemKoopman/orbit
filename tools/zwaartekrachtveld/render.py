@@ -4,14 +4,19 @@ Een zware, onzichtbare bron trekt het midden van het veld diep omlaag. Een tweed
 baan (geen perfecte cirkel) met de klok mee om het midden en maakt een eigen, ondiepere put in het veld. Beide bronnen
 zijn alleen af te lezen aan de kromming van de rijen, de grootte van de bolletjes en de diepte.
 
-    python3 tools/zwaartekrachtveld/render.py opties [--uur 4.5] [--uit map]   # de ontwerpopties om te beoordelen
+    python3 tools/zwaartekrachtveld/render.py opties [--uur 4.5] [--uit map]   # de ronde ontwerpopties
+    python3 tools/zwaartekrachtveld/render.py vierkant [--uit map]             # het vierkante veld, drie camerahoeken
+    python3 tools/zwaartekrachtveld/render.py video midden [--uit map] [--naar public/video]
+                                                    # 12 s op 24 fps: AV1, VP9, H.264 en een WebP-poster
 
 Elke optie is een set instellingen (OPTIES): raster, camerahoek en diepte van de trechter.
 """
 
 import math
 import os
+import subprocess
 import sys
+from multiprocessing import Pool
 
 import numpy as np
 from PIL import Image
@@ -241,6 +246,62 @@ def rand_leeg(img):
     return int(a.max()) == 0
 
 
+# Animatie ----------------------------------------------------------------------------------------------------------
+FPS, SECONDEN = 24, 12
+N_FRAMES = FPS * SECONDEN
+START_UUR = 4.5                     # de lus begint midden in de beweging, op het goedgekeurde stilstaande beeld
+
+
+def uur_op(t):
+    """Eén omloop met de klok mee in 12 s. Iets sneller waar de baan het dichtst bij het midden komt, zoals bij een
+    echte baan; de correctie is periodiek, dus positie en snelheid sluiten bij de overgang exact aan."""
+    return START_UUR + t - 0.35 * math.sin(2 * math.pi * 2 * t / SECONDEN)
+
+
+_W = {}
+
+
+def _init(opt, rust, fit, map_):
+    _W.update(opt=opt, rust=rust, fit=fit, map=map_)
+
+
+def _frame(i):
+    img = teken(uur_op(i / FPS), _W['opt'], _W['rust'], _W['fit'])
+    img.save(os.path.join(_W['map'], f'{i:04d}.png'))
+    return rand_leeg(img)
+
+
+def video(naam, opt, uit, naar):
+    rust = rustposities(opt)
+    fit = passing(opt, rust)
+    frames = os.path.join(uit, f'frames-{naam}')
+    os.makedirs(frames, exist_ok=True)
+    os.makedirs(naar, exist_ok=True)
+    with Pool(os.cpu_count(), initializer=_init, initargs=(opt, rust, fit, frames)) as pool:
+        leeg = pool.map(_frame, range(N_FRAMES), chunksize=6)
+    if not all(leeg):
+        sys.exit(f'{naam}: bolletjes binnen de zwarte rand van {RAND} px')
+    basis = os.path.join(naar, f'zwaartekrachtveld-{naam}')
+    invoer = ['-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(frames, '%04d.png')]
+    # Expliciet BT.709 in beperkt bereik: zwart blijft exact #000000 en het lime klopt in elke browser.
+    vf = ['-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p']
+    tags = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-an']
+    codecs = {
+        'av1.mp4': ['-c:v', 'libsvtav1', '-preset', '4', '-crf', '32', '-g', str(N_FRAMES), '-movflags', '+faststart'],
+        'vp9.webm': ['-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', '32', '-row-mt', '1', '-g', str(N_FRAMES),
+                     '-deadline', 'good', '-cpu-used', '2'],
+        'h264.mp4': ['-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-tune', 'animation', '-profile:v', 'high',
+                     '-g', str(N_FRAMES), '-movflags', '+faststart'],
+    }
+    for ext, args in codecs.items():
+        subprocess.run(['ffmpeg', *invoer, *vf, *args, *tags, f'{basis}.{ext}'], check=True)
+        print(naam, ext, os.path.getsize(f'{basis}.{ext}') // 1024, 'KB')
+    # Poster: het eerste beeld, gelijk aan het goedgekeurde stilstaande ontwerp.
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', os.path.join(frames, '0000.png'), '-c:v', 'libwebp',
+                    '-quality', '88', '-compression_level', '6', f'{basis}-poster.webp'], check=True)
+    print(naam, 'poster', os.path.getsize(f'{basis}-poster.webp') // 1024, 'KB')
+
+
 def main():
     modus = sys.argv[1] if len(sys.argv) > 1 else 'opties'
     uit = sys.argv[sys.argv.index('--uit') + 1] if '--uit' in sys.argv else 'tools/zwaartekrachtveld/uit'
@@ -259,6 +320,11 @@ def main():
             img = teken(uur, opt, rust, passing(opt, rust))
             print(f'vierkant {naam}: {len(rust)} bolletjes, rand leeg {rand_leeg(img)}')
             img.save(os.path.join(uit, f'vierkant-{naam}.png'))
+    if modus == 'video':
+        naar = sys.argv[sys.argv.index('--naar') + 1] if '--naar' in sys.argv else 'public/video'
+        namen = [a for a in sys.argv[2:] if a in VIERKANT] or ['midden']
+        for naam in namen:
+            video(naam, VIERKANT[naam], uit, naar)
 
 
 if __name__ == '__main__':
