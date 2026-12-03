@@ -1,10 +1,12 @@
-"""Zwaartekrachtveld: een raster van 50 x 50 limegroene bolletjes dat door twee onzichtbare bronnen wordt vervormd.
+"""Zwaartekrachtveld: een rond, bijna liggend veld van limegroene bolletjes met een diepe trechter in het midden.
 
-Een sterke bron staat vast in het midden; een tweede, zwakkere bron staat op een kwart van de veldbreedte van het
-midden en draait (in fase 2) in twaalf seconden één keer met de klok mee rond. Beide bronnen zijn alleen af te lezen
-aan de kromming van de rijen, de grootte van de bolletjes en de diepte.
+Een zware, onzichtbare bron trekt het midden van het veld diep omlaag. Een tweede, kleinere bron draait op een ovale
+baan (geen perfecte cirkel) met de klok mee om het midden en maakt een eigen, ondiepere put in het veld. Beide bronnen
+zijn alleen af te lezen aan de kromming van de rijen, de grootte van de bolletjes en de diepte.
 
-    python3 tools/zwaartekrachtveld/render.py ontwerp [--uit map]     # de drie ontwerpbeelden (3, 7 en 11 uur)
+    python3 tools/zwaartekrachtveld/render.py opties [--uur 4.5] [--uit map]   # de ontwerpopties om te beoordelen
+
+Elke optie is een set instellingen (OPTIES): raster, camerahoek en diepte van de trechter.
 """
 
 import math
@@ -18,8 +20,7 @@ from PIL import Image
 W = H = 800
 SS = 3                      # supersampling: zachte randen zonder flikkering
 RAND = 80                   # minimaal zoveel px volledig zwart rondom
-LUCHT = 6                   # extra veiligheid binnen die rand
-N = 50                      # bolletjes per rij en per kolom
+LUCHT = 8
 
 
 def norm(v):
@@ -28,7 +29,8 @@ def norm(v):
 
 
 # Licht en kleur -----------------------------------------------------------------------------------------------------
-LICHT = norm([-0.55, 0.62, 0.56])           # zacht, van linksboven en iets van voren
+# Wereld: x rechts, y omhoog, z naar de kijker. Het veld ligt in het x-z-vlak.
+LICHT = norm([-0.55, 0.78, 0.30])           # zacht, van linksboven
 
 KLEUR_STOPS = [                              # van zwart via diep olijfgroen naar ORBIT-lime #BCFF2F
     (0.00, (0, 0, 0)),
@@ -49,101 +51,138 @@ def kleur(i):
     return out
 
 
-# Het veld -----------------------------------------------------------------------------------------------------------
-# Veldcoördinaten: x en y van -1 tot 1 (y omhoog), z naar de kijker. Het raster staat rechtop.
-CENTRAAL = dict(omlaag=0.23, naar_voren=0.40, breedte=0.46, trek=0.05)
-TWEEDE = dict(straal=0.5, omlaag=0.115, naar_voren=0.20, breedte=0.19, trek=0.22)
+# Opties -------------------------------------------------------------------------------------------------------------
+OPTIES = {
+    # A: ringen en spaken, zoals een klassieke zwaartekrachtput; camera op ~26 graden.
+    'A': dict(raster='polair', hoogte=27, diepte=1.00, keel=0.20, ringen=28),
+    # B: een gewoon raster van rijen en kolommen, rond afgesneden; de rijen zakken zichtbaar de trechter in.
+    'B': dict(raster='rechthoekig', hoogte=24, diepte=1.10, keel=0.20, ringen=46),
+    # C: alleen ringen, met de bolletjes gelijkmatig verdeeld; lagere camera, diepere en smallere keel.
+    'C': dict(raster='ringen', hoogte=17, diepte=1.15, keel=0.16, ringen=30),
+}
+
+# De tweede bron: kleiner, ondieper, op een ovale baan om het midden (met de klok mee, van bovenaf gezien).
+BAAN = dict(a=0.62, b=0.44, kanteling=math.radians(24), golf=0.035)
+TWEEDE = dict(diepte=0.40, smal=0.075, breed=0.19, trek=0.30)
 
 
-def klokpositie(uur):
-    """Positie op de wijzerplaat: 12 uur boven, 3 uur rechts, met de klok mee."""
+def baanpositie(uur):
+    """Positie van de tweede bron, als op een wijzerplaat van bovenaf: 12 uur achteraan, 3 uur rechts."""
     hoek = math.pi / 2 - uur * math.pi / 6
-    return TWEEDE['straal'] * math.cos(hoek), TWEEDE['straal'] * math.sin(hoek)
+    straal = 1 + BAAN['golf'] * math.sin(3 * hoek + 0.7)
+    x, y = BAAN['a'] * math.cos(hoek) * straal, BAAN['b'] * math.sin(hoek) * straal
+    c, s = math.cos(BAAN['kanteling']), math.sin(BAAN['kanteling'])
+    x, y = c * x - s * y, s * x + c * y
+    return np.array([x, -y])                      # in het x-z-vlak: 12 uur ligt achteraan (z negatief)
 
 
-def bron(X, Y, cx, cy, omlaag, naar_voren, breedte, trek):
-    """Eén onzichtbare bron: trekt een zone omlaag, iets naar zich toe en naar de kijker. Gauss-profiel: eerst
-    geleidelijk, dan steiler en rond het laagste punt weer vloeiend."""
-    dx, dy = X - cx, Y - cy
-    f = np.exp(-(dx * dx + dy * dy) / (2 * breedte * breedte))
-    return f, -trek * f * dx, -trek * f * dy - omlaag * f, naar_voren * f
+# Het veld -----------------------------------------------------------------------------------------------------------
+def trechter(r, opt):
+    """Diepte van de centrale bron: vlak aan de rand, dan steeds steiler, rond onderin."""
+    a = opt['keel']
+    rand = 1 / math.sqrt(1 + (1 / a) ** 2)
+    return -opt['diepte'] * (1 / np.sqrt(1 + (r / a) ** 2) - rand) / (1 - rand)
 
 
-def veld(uur):
-    g = np.linspace(-1, 1, N)
-    X, Y = np.meshgrid(g, -g)                     # rij 0 bovenaan
-    fc, ax, ay, az = bron(X, Y, 0, 0, **CENTRAAL)
-    f2, bx, by, bz = bron(X, Y, *klokpositie(uur), **{k: v for k, v in TWEEDE.items() if k != 'straal'})
-    P = np.stack([X + ax + bx, Y + ay + by, az + bz], -1)
-    # grootte in px vóór perspectief: 3 aan de rand, ~4 bij de tweede bron, 5 à 6 in de centrale kromming
-    maat = 3.0 + 2.55 * fc ** 2 + 1.0 * f2
-    return P, maat
+def put(q, c2):
+    d2 = np.linalg.norm(q - c2, axis=-1)
+    return 0.6 * np.exp(-d2 ** 2 / (2 * TWEEDE['smal'] ** 2)) + 0.4 * np.exp(-d2 ** 2 / (2 * TWEEDE['breed'] ** 2))
 
 
-def oppervlaknormaal(P):
-    du = np.gradient(P, axis=1)
-    dv = np.gradient(P, axis=0)
-    n = norm(np.cross(dv, du))
-    return np.where(n[..., 2:3] < 0, -n, n)
+def hoogte(q, opt, c2):
+    return trechter(np.linalg.norm(q, axis=-1), opt) - TWEEDE['diepte'] * put(q, c2)
 
 
-def vouwcontrole(uur):
-    """De rijen mogen elkaar nergens kruisen: de afbeelding van het raster moet overal orde houden."""
-    P, _ = veld(uur)
-    du = P[:, 1:, :2] - P[:, :-1, :2]
-    dv = P[:-1, :, :2] - P[1:, :, :2]
-    return du[..., 0].min() / (2 / (N - 1)), dv[..., 1].min() / (2 / (N - 1))
+def rustposities(opt):
+    """Het raster in rust (x, z in het vlak)."""
+    if opt['raster'] == 'rechthoekig':
+        g = np.linspace(-1, 1, opt['ringen'])
+        X, Z = np.meshgrid(g, g)
+        X, Z = X.ravel(), Z.ravel()
+        binnen = X ** 2 + Z ** 2 <= 1.0 + 1e-9
+        return np.stack([X[binnen], Z[binnen]], -1)
+
+    # Ringen op gelijke afstand langs het oppervlak van de trechter, zodat ze ook in de keel uit elkaar blijven.
+    r = np.linspace(0.035, 1.0, 4000)
+    h = trechter(r, opt)
+    s = np.concatenate([[0], np.cumsum(np.hypot(np.diff(r), np.diff(h)))])
+    ringen = np.interp(np.linspace(s[-1] * 0.012, s[-1], opt['ringen']), s, r)
+    punten = []
+    for i, rr in enumerate(ringen):
+        if opt['raster'] == 'polair':
+            n = 112 if rr > 0.56 else 56 if rr > 0.28 else 28 if rr > 0.13 else 14
+            versp = 0.0
+        else:
+            n = max(8, int(round(2 * math.pi * rr / 0.052)))
+            versp = (i * 0.37) % 1
+        t = (np.arange(n) + versp) / n * 2 * math.pi
+        punten.append(np.stack([rr * np.cos(t), rr * np.sin(t)], -1))
+    return np.concatenate(punten)
+
+
+def veld(uur, opt, rust):
+    c2 = baanpositie(uur)
+    # de tweede bron trekt het veld plaatselijk iets naar zich toe
+    d = rust - c2
+    f_trek = np.exp(-(d ** 2).sum(-1) / (2 * 0.15 ** 2))
+    q = rust - TWEEDE['trek'] * f_trek[:, None] * d
+    h = hoogte(q, opt, c2)
+    f2 = put(q, c2)
+    diepte_c = -trechter(np.linalg.norm(q, axis=-1), opt) / opt['diepte']
+    # 3 px aan de rand, ~4 px in de kleine put, 5 px op de steile wand van de trechter
+    maat = 3.0 + 2.0 * np.clip(diepte_c * 1.6, 0, 1) ** 1.3 + 1.1 * f2
+    e = 1e-3
+    hx = (hoogte(q + [e, 0], opt, c2) - hoogte(q - [e, 0], opt, c2)) / (2 * e)
+    hz = (hoogte(q + [0, e], opt, c2) - hoogte(q - [0, e], opt, c2)) / (2 * e)
+    n = norm(np.stack([-hx, np.ones_like(hx), -hz], -1))
+    return np.stack([q[:, 0], h, q[:, 1]], -1), maat, n, f2
 
 
 # Camera -------------------------------------------------------------------------------------------------------------
-CAMERA = np.array([0.0, -0.55, 3.9])        # vrijwel recht van voren, iets onder het middelpunt
-DOEL = np.array([0.0, -0.08, 0.0])
-
-
-def camera_basis():
-    f = norm(DOEL - CAMERA)
+def camera(opt):
+    hoek = math.radians(opt['hoogte'])
+    doel = np.array([0.0, -0.30 * opt['diepte'], 0.0])
+    pos = doel + 4.4 * np.array([0.0, math.sin(hoek), math.cos(hoek)])
+    f = norm(doel - pos)
     r = norm(np.cross(f, [0.0, 1.0, 0.0]))
-    return f, r, np.cross(r, f)
+    return pos, f, r, np.cross(r, f)
 
 
-def projecteer(P):
-    f, r, up = camera_basis()
-    rel = P - CAMERA
+def projecteer(P, opt):
+    pos, f, r, up = camera(opt)
+    rel = P - pos
     d = rel @ f
     return np.stack([(rel @ r) / d, -(rel @ up) / d], -1), d
 
 
-def passing():
-    """Eén vaste uitsnede voor alle beelden én de hele omloop, binnen een zwarte rand van 80 px."""
+def passing(opt, rust):
+    """Eén vaste uitsnede voor de hele omloop, gecentreerd, binnen een zwarte rand van 80 px."""
     lo, hi = np.array([np.inf] * 2), np.array([-np.inf] * 2)
-    d_rand = []
-    for uur in np.linspace(0, 12, 72, endpoint=False):
-        P, maat = veld(uur)
-        xy, d = projecteer(P.reshape(-1, 3))
+    for uur in np.linspace(0, 12, 48, endpoint=False):
+        P = veld(uur, opt, rust)[0]
+        xy, _ = projecteer(P, opt)
         lo, hi = np.minimum(lo, xy.min(0)), np.maximum(hi, xy.max(0))
-        d_rand.append(d)
-    _, d0 = projecteer(np.array([[0.0, 0.0, 0.0]]))
-    vrij = W - 2 * (RAND + LUCHT + 4)             # 4 = halve grootste bol
-    schaal = vrij / (hi - lo).max()
-    return schaal, np.array([W / 2, H / 2]) - (lo + hi) / 2 * schaal, d0[0]
+    d0 = np.linalg.norm(camera(opt)[0])
+    schaal = (W - 2 * (RAND + LUCHT + 4)) / (hi - lo).max()
+    return schaal, np.array([W / 2, H / 2]) - (lo + hi) / 2 * schaal, d0
 
 
 # Tekenen ------------------------------------------------------------------------------------------------------------
-def teken(uur, fit):
+def teken(uur, opt, rust, fit):
     schaal, verschuiving, d0 = fit
-    P, maat = veld(uur)
-    n = oppervlaknormaal(P).reshape(-1, 3)
-    P, maat = P.reshape(-1, 3), maat.reshape(-1)
-    xy, d = projecteer(P)
+    P, maat, n, f2 = veld(uur, opt, rust)
+    xy, d = projecteer(P, opt)
     xy = xy * schaal + verschuiving
     straal = maat / 2 * (d0 / d)
 
-    # vlakken die naar het licht draaien zijn helderder, terugwijkende delen donkerder groen
-    vlak = (n @ LICHT) / LICHT[2]
-    dichtbij = P[:, 2] / (CENTRAAL['naar_voren'] + TWEEDE['naar_voren'])
-    niveau = np.clip(0.72 + 0.42 * (vlak - 1) + 0.12 * dichtbij, 0.40, 1.0)
+    pos, f, r, up = camera(opt)
+    zicht = norm(pos - P)
+    n = np.where(((n * zicht).sum(-1) < 0)[:, None], -n, n)       # de kijker ziet ook de buitenkant van de keel
+    vlak = np.clip(n @ LICHT, 0, None) / LICHT[1]
+    diep = np.clip(-P[:, 1] / (opt['diepte'] + TWEEDE['diepte']), 0, 1)
+    niveau = (0.88 + 0.45 * (vlak - 1)) * (1 - 0.52 * diep ** 1.1) + 0.10 * f2
+    niveau = np.clip(niveau, 0.26, 1.03)
 
-    f, r, up = camera_basis()
     L = norm([LICHT @ r, LICHT @ up, -(LICHT @ f)])
     Hh = norm(L + np.array([0, 0, 1.0]))
 
@@ -177,15 +216,16 @@ def rand_leeg(img):
 
 
 def main():
-    modus = sys.argv[1] if len(sys.argv) > 1 else 'ontwerp'
+    modus = sys.argv[1] if len(sys.argv) > 1 else 'opties'
     uit = sys.argv[sys.argv.index('--uit') + 1] if '--uit' in sys.argv else 'tools/zwaartekrachtveld/uit'
     os.makedirs(uit, exist_ok=True)
-    fit = passing()
-    if modus == 'ontwerp':
-        for nr, uur in ((1, 3), (2, 7), (3, 11)):
-            img = teken(uur, fit)
-            print(f'beeld {nr} ({uur} uur): rand leeg {rand_leeg(img)}, orde rijen/kolommen {vouwcontrole(uur)}')
-            img.save(os.path.join(uit, f'ontwerp-{nr}-{uur}uur.png'))
+    if modus == 'opties':
+        uur = float(sys.argv[sys.argv.index('--uur') + 1]) if '--uur' in sys.argv else 4.5
+        for naam, opt in OPTIES.items():
+            rust = rustposities(opt)
+            img = teken(uur, opt, rust, passing(opt, rust))
+            print(f'optie {naam}: {len(rust)} bolletjes, rand leeg {rand_leeg(img)}')
+            img.save(os.path.join(uit, f'optie-{naam}.png'))
 
 
 if __name__ == '__main__':
