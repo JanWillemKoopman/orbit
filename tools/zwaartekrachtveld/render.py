@@ -61,6 +61,15 @@ OPTIES = {
     'C': dict(raster='ringen', hoogte=17, diepte=1.15, keel=0.16, ringen=30),
 }
 
+# Het vierkante veld van 50 x 50 uit het eerste ontwerp, nu liggend en met een diepe trechter. Drie camerahoeken.
+# De centrale bron trekt de rijen van bovenaf gezien ook iets naar het midden, zodat de wand van de trechter niet leeg
+# trekt; de rand van het vierkant blijft recht.
+VIERKANT = {
+    'steil': dict(raster='vierkant', hoogte=50, diepte=1.25, keel=0.17, ringen=50, rand_r=math.sqrt(2), samentrek=0.42),
+    'midden': dict(raster='vierkant', hoogte=36, diepte=1.25, keel=0.17, ringen=50, rand_r=math.sqrt(2), samentrek=0.42),
+    'laag': dict(raster='vierkant', hoogte=24, diepte=1.25, keel=0.17, ringen=50, rand_r=math.sqrt(2), samentrek=0.42),
+}
+
 # De tweede bron: kleiner, ondieper, op een ovale baan om het midden (met de klok mee, van bovenaf gezien).
 BAAN = dict(a=0.62, b=0.44, kanteling=math.radians(24), golf=0.035)
 TWEEDE = dict(diepte=0.40, smal=0.075, breed=0.19, trek=0.30)
@@ -80,7 +89,7 @@ def baanpositie(uur):
 def trechter(r, opt):
     """Diepte van de centrale bron: vlak aan de rand, dan steeds steiler, rond onderin."""
     a = opt['keel']
-    rand = 1 / math.sqrt(1 + (1 / a) ** 2)
+    rand = 1 / math.sqrt(1 + (opt.get('rand_r', 1.0) / a) ** 2)
     return -opt['diepte'] * (1 / np.sqrt(1 + (r / a) ** 2) - rand) / (1 - rand)
 
 
@@ -90,11 +99,28 @@ def put(q, c2):
 
 
 def hoogte(q, opt, c2):
-    return trechter(np.linalg.norm(q, axis=-1), opt) - TWEEDE['diepte'] * put(q, c2)
+    h = trechter(np.linalg.norm(q, axis=-1), opt) - TWEEDE['diepte'] * put(q, c2)
+    if opt['raster'] == 'vierkant':
+        # de buitenrand van het vierkant blijft vlak en recht
+        rand = np.abs(q).max(-1)
+        h = h * (1 - smooth(0.62, 1.0, rand))
+    return h
+
+
+def smooth(a, b, x):
+    x = np.clip((x - a) / (b - a), 0, 1)
+    return x * x * (3 - 2 * x)
 
 
 def rustposities(opt):
     """Het raster in rust (x, z in het vlak)."""
+    if opt['raster'] == 'vierkant':
+        g = np.linspace(-1, 1, opt['ringen'])
+        X, Z = np.meshgrid(g, g)
+        p = np.stack([X.ravel(), Z.ravel()], -1)
+        r2 = (p ** 2).sum(-1, keepdims=True)
+        return p * (1 - opt['samentrek'] * np.exp(-r2 / (2 * 0.36 ** 2)))
+
     if opt['raster'] == 'rechthoekig':
         g = np.linspace(-1, 1, opt['ringen'])
         X, Z = np.meshgrid(g, g)
@@ -226,6 +252,13 @@ def main():
             img = teken(uur, opt, rust, passing(opt, rust))
             print(f'optie {naam}: {len(rust)} bolletjes, rand leeg {rand_leeg(img)}')
             img.save(os.path.join(uit, f'optie-{naam}.png'))
+    if modus == 'vierkant':
+        uur = float(sys.argv[sys.argv.index('--uur') + 1]) if '--uur' in sys.argv else 4.5
+        for naam, opt in VIERKANT.items():
+            rust = rustposities(opt)
+            img = teken(uur, opt, rust, passing(opt, rust))
+            print(f'vierkant {naam}: {len(rust)} bolletjes, rand leeg {rand_leeg(img)}')
+            img.save(os.path.join(uit, f'vierkant-{naam}.png'))
 
 
 if __name__ == '__main__':
